@@ -92,6 +92,7 @@ h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit}button{font:
 /* portfolio */
 .stack{padding:clamp(30px,4vw,56px) clamp(10px,1.4vw,22px) 12vh}
 .card{position:sticky;top:clamp(10px,1.6vw,22px);height:calc(100svh - clamp(20px,3.2vw,44px));min-height:540px;margin-bottom:6vh;border-radius:clamp(20px,2.4vw,36px);overflow:hidden;background:var(--k);color:var(--t);transform-origin:50% 0;will-change:transform}
+.motif{position:absolute;inset:0;width:100%;height:100%}
 .shot{position:absolute;right:clamp(22px,3.4vw,54px);top:50%;width:min(57%,calc((100svh - 190px)*1.5));translate:0 -50%;display:block;border-radius:clamp(10px,1vw,16px);overflow:hidden;background:#11171e;color:#c5d1dc;text-decoration:none;box-shadow:0 30px 70px #0a0f1459;will-change:transform}
 .shot img{display:block;width:100%;height:auto;transition:scale .9s var(--ease)}
 .bar{display:block;padding:9px 16px;font-size:14px;line-height:1.4;text-align:center}

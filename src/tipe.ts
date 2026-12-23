@@ -22,7 +22,7 @@ export interface Skill { nama: string; dipakai?: string; ikon?: string }
 export interface IsiSkill { catatan?: string; kategori: { nama: string; daftar: (Skill | string)[] }[] }
 export interface Proyek {
   nama: string; deskripsi: string; teknologi: string; gambar: string;
-  situs?: string; github?: string; warna?: string; warna_teks?: string;
+  situs?: string; github?: string; warna?: string; warna_teks?: string; motif?: string; warna_motif?: string;
 }
 export interface IsiProyek { kelompok: { nama: string; kosong?: string; daftar: Proyek[] }[] }
 export interface Sertifikat { nama: string; penerbit: string; tanggal: string; gambar: string; asli?: string }

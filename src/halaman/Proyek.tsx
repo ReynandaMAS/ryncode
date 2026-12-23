@@ -1,15 +1,25 @@
-import { useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { Menu, Proyek as TProyek } from '../tipe';
 import { berkas } from '../lib/alamat';
 import { bisaHover, diam, gsap, ScrollTrigger, useGSAP } from '../lib/gerak';
+import { Motif } from '../lib/motif';
 import { Berikutnya, Kepala } from '../komponen/Bagian';
 import { Teks } from '../komponen/Teks';
 
 const domain = (u?: string) => { try { return u ? new URL(u).host : ''; } catch { return ''; } };
 
 function Kartu({ p }: { p: TProyek }) {
+  const latar = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const m = new Motif(latar.current!, p.motif, p.warna_teks ?? '#fff', p.warna_motif ?? '#d9977a');
+    const tik = (t: number) => m.gambar(t), pas = () => m.pas();
+    if (!diam) gsap.ticker.add(tik);
+    addEventListener('resize', pas);
+    return () => { gsap.ticker.remove(tik); removeEventListener('resize', pas); };
+  }, [p]);
   return (
     <article className="card" style={{ '--k': p.warna ?? '#40607f', '--t': p.warna_teks ?? '#fff' } as CSSProperties}>
+      <canvas className="motif" ref={latar} aria-hidden="true" />
       <a className="shot" href={berkas(p.situs ?? p.github ?? '#')} tabIndex={-1} aria-hidden="true">
         <span className="bar mono">{domain(p.situs) || p.nama}</span>
         <img src={berkas(p.gambar)} width={1200} height={750} alt="" />

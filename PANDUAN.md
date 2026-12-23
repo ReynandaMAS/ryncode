@@ -62,9 +62,13 @@ Menu contoh "Layanan" sudah tersedia. Ubah `"tampil"` menjadi `true` untuk menco
   "github": "https://github.com/ReynandaMAS",
   "gambar": "img/web-proyek.webp",
   "warna": "#40607f",
+  "motif": "kode",
+  "warna_motif": "#d9977a",
   "warna_teks": "#fff"
 }
 ```
+
+`motif` adalah gambar bergerak di latar kartu: `obat`, `jepang`, `permata`, `surat`, `laut`, atau `kode`. `warna_motif` adalah warna aksennya.
 
 Gambarnya diunggah ke folder `img`, ukuran 1200 x 750. Proyek API masuk ke `daftar` di kelompok `API`.
 

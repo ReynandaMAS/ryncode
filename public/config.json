@@ -172,7 +172,7 @@
                 "github": "https://github.com/ReynandaMAS",
                 "gambar": "img/web-apotek.webp",
                 "warna": "#2f5b4e",
-                "warna_teks": "#fff"
+                "motif": "obat", "warna_motif": "#f0b79c", "warna_teks": "#fff"
               },
               {
                 "nama": "JapanTic.id",
@@ -182,7 +182,7 @@
                 "github": "https://github.com/ReynandaMAS",
                 "gambar": "img/web-japantic.webp",
                 "warna": "#cf9476",
-                "warna_teks": "#12171e"
+                "motif": "jepang", "warna_motif": "#a8321f", "warna_teks": "#12171e"
               },
               {
                 "nama": "Topup",
@@ -192,7 +192,7 @@
                 "github": "https://github.com/ReynandaMAS",
                 "gambar": "img/web-topup.webp",
                 "warna": "#40607f",
-                "warna_teks": "#fff"
+                "motif": "permata", "warna_motif": "#f2c48d", "warna_teks": "#fff"
               },
               {
                 "nama": "Surat Desa Dukuhwaru",
@@ -202,7 +202,7 @@
                 "github": "https://github.com/ReynandaMAS",
                 "gambar": "img/web-surat.webp",
                 "warna": "#c5d1dc",
-                "warna_teks": "#12171e"
+                "motif": "surat", "warna_motif": "#b4532f", "warna_teks": "#12171e"
               },
               {
                 "nama": "Nusea",
@@ -212,7 +212,7 @@
                 "github": "https://github.com/ReynandaMAS",
                 "gambar": "img/web-nusea.webp",
                 "warna": "#2b3d50",
-                "warna_teks": "#fff"
+                "motif": "laut", "warna_motif": "#f0a07e", "warna_teks": "#fff"
               }
             ]
           },

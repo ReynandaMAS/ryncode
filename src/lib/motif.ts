@@ -1,0 +1,190 @@
+import { diam, kursor } from './gerak';
+
+export type NamaMotif = 'obat' | 'jepang' | 'permata' | 'surat' | 'laut' | 'kode';
+/** Terang 0..1, dan warna: 0 tinta, 1 aksen. */
+type Hasil = [terang: number, warna: 0 | 1];
+type Pelukis = (x: number, y: number, t: number, W: number, H: number) => Hasil;
+
+const TANGGA = '.:-=+*x#%@', PETAK_X = 8, PETAK_Y = 11, S = 32;
+const jepit = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
+const putar = (v: number, n: number) => ((v % n) + n) % n;
+const TIADA: Hasil = [0, 0];
+
+/** Benda yang mengalir melintasi kartu lalu muncul lagi di sisi seberang. */
+interface Benda { x: number; y: number; r: number; laju: number; sudut: number; fase: number }
+const benda = (...d: [number, number, number, number, number][]): Benda[] => d.map(([x, y, r, laju, sudut], i) => ({ x, y, r, laju, sudut, fase: i * 1.9 }));
+const letak = (b: Benda, t: number, W: number, H: number, u: number) => {
+  const tepi = b.r * u * 2.4, L = W + tepi * 2;
+  return [putar((b.x + 0.09) * L + t * b.laju * u, L) - tepi, b.y * H + Math.sin(t * 0.55 + b.fase) * u * 0.022] as const;
+};
+
+/** Tekstur tipis yang mengisi sela di antara benda. */
+const dasarObat: Pelukis = (x, y, t) => { // tanda tambah yang menyala bergantian
+  const n = Math.floor(x / 88), m = Math.floor(y / 77), a = Math.abs(putar(x + (m % 2) * 44, 88) - 44), b = Math.abs(putar(y, 77) - 38);
+  return (a < 5 && b < 17) || (b < 6 && a < 17) ? [0.13 + 0.17 * jepit(Math.sin(t * 0.8 + n * 1.7 + m * 2.3)), 0] : TIADA;
+};
+const dasarPermata: Pelukis = (x, y, t) => { // kilau kecil
+  const n = Math.floor(x / 96), m = Math.floor(y / 88), acak = Math.abs(Math.sin(n * 127.1 + m * 311.7) * 437.5) % 1;
+  const a = Math.abs(putar(x, 96) - 24 - acak * 48), b = Math.abs(putar(y, 88) - 24 - acak * 40), r = 26 * jepit(Math.sin(t * 0.9 + acak * 40));
+  return (a < 5 && b < r) || (b < 6 && a < r) ? [0.34, acak > 0.7 ? 1 : 0] : TIADA;
+};
+const dasarSurat: Pelukis = (x, y, t, W) => { // baris tulisan yang sedang diketik
+  const m = Math.floor(y / 33), kata = Math.sin(Math.floor(x / 8) * 0.55 + m * 9.7) + Math.sin(Math.floor(x / 8) * 0.23 + m * 4.1);
+  return Math.floor(y / 11) % 3 === 1 && kata > -0.75 && x < W * (0.35 + 0.65 * jepit(0.5 + 0.9 * Math.sin(t * 0.22 + m * 1.3))) ? [0.2, 0] : TIADA;
+};
+
+const KAPSUL = benda([0.05, 0.16, 0.105, 0.018, -0.5], [0.3, 0.3, 0.12, 0.018, 0.65], [0.57, 0.09, 0.08, 0.018, 0.2], [0.8, 0.95, 0.1, 0.018, -0.4], [0.45, 0.52, 0.075, 0.018, 0.9], [0.92, 0.2, 0.11, 0.018, 1]);
+const obat: Pelukis = (x, y, t, W, H) => {
+  const u = Math.min(H, W * 1.1);
+  for (const b of KAPSUL) {
+    const [cx, cy] = letak(b, t, W, H, u), R = b.r * u * 0.62, P = b.r * u * 0.95;
+    const dx = x - cx, dy = y - cy;
+    if (Math.abs(dx) > R + P || Math.abs(dy) > R + P) continue;
+    const a = b.sudut + Math.sin(t * 0.3 + b.fase) * 0.35, c = Math.cos(a), s = Math.sin(a);
+    const p = dx * c + dy * s, q = dy * c - dx * s, d = Math.hypot(p - Math.max(-P, Math.min(P, p)), q) / R;
+    if (d > 1) continue;
+    const kilau = Math.abs(q / R + 0.45) < 0.16 && Math.abs(p) < P ? 0.45 : 0;
+    return [jepit(0.4 + 0.5 * Math.sqrt(1 - d * d) - 0.22 * (q / R) + kilau) * (Math.abs(p) < R * 0.07 ? 0.2 : 1), p > 0 ? 1 : 0];
+  }
+  return dasarObat(x, y, t, W, H);
+};
+
+const jepang: Pelukis = (x, y, t, W, H) => {
+  // kelopak yang gugur
+  for (let i = 0; i < 12; i++) {
+    const px = putar(i * 0.137 * W + t * (16 + (i % 4) * 7) + Math.sin(t * 0.8 + i) * 26, W + 60) - 30, py = putar(i * 0.31 * H + t * (20 + (i % 5) * 6), H + 60) - 30;
+    const dx = x - px, dy = y - py;
+    if (Math.abs(dx) < 22 && Math.abs(dy) < 22) { const a = t * 0.9 + i, p = dx * Math.cos(a) + dy * Math.sin(a), q = dy * Math.cos(a) - dx * Math.sin(a); if ((p / 19) ** 2 + (q / 10) ** 2 < 1) return [0.95, 1]; }
+  }
+  // ombak bersusun
+  const r = Math.max(46, Math.min(W, H * 1.6) * 0.075), muka = H * 0.43 + Math.sin(x / W * 5 + t * 0.5) * H * 0.03;
+  if (y > muka) {
+    const baris = r * 0.5, n0 = Math.floor(y / baris);
+    for (let n = n0 + 2; n >= n0; n--) {
+      const cx = (n % 2 ? r : 0), dx = putar(x - cx + r + t * 7, 2 * r) - r, dy = y - n * baris, d = Math.hypot(dx, dy) / r;
+      if (dy <= 0 && d < 1) return [d > 0.84 ? 0.8 : d < 0.56 && d > 0.38 ? 0.5 : 0.07, 0];
+    }
+    return [0.06, 0];
+  }
+  const R = Math.min(H * 0.27, W * 0.2), d = Math.hypot(x - W * 0.235, y - H * 0.33 - Math.sin(t * 0.4) * 5) / R;
+  if (d < 1) return [0.7 + 0.3 * (1 - d) - ((y / 14 | 0) % 5 === 0 ? 0.3 : 0), 1];
+  return TIADA;
+};
+
+const PERMATA = benda([0.07, 0.2, 0.13, 0.014, 0], [0.25, 0.4, 0.085, 0.014, 1], [0.34, 0.13, 0.1, 0.014, 0], [0.5, 0.52, 0.07, 0.014, 1], [0.62, 0.06, 0.08, 0.014, 1], [0.83, 0.94, 0.11, 0.014, 0], [0.9, 0.12, 0.09, 0.014, 1]);
+const permata: Pelukis = (x, y, t, W, H) => {
+  const u = Math.min(H, W * 1.1);
+  for (const b of PERMATA) {
+    const [cx, cy] = letak(b, t, W, H, u), R = b.r * u, dx = (x - cx) / R, dy = (y - cy) / R;
+    if (Math.abs(dx) > 1.05 || Math.abs(dy) > 1.05) continue;
+    if (b.sudut) { // koin yang berputar pada porosnya
+      const c = Math.cos(t * 0.9 + b.fase), e = Math.max(0.12, Math.abs(c)), d = Math.hypot(dx / e, dy);
+      if (d < 1) return [d > 0.8 ? 0.95 : Math.abs(dx / e) + Math.abs(dy) < 0.42 ? 0.9 : 0.36 + 0.2 * c, 1];
+      continue;
+    }
+    const lebar = dy < -0.35 ? 0.62 + (dy + 0.85) * 0.76 : 1 - (dy + 0.35) * 0.77;
+    if (dy < -0.85 || dy > 0.95 || Math.abs(dx) > lebar) continue;
+    const f = dx / lebar, sisi = Math.floor((f + 1) * 2 + Math.sin(t * 0.7 + b.fase) * 0.5), garis = Math.abs(dy + 0.35) < 0.05;
+    return [garis ? 1 : jepit([0.3, 0.72, 0.5, 0.88, 0.4][putar(sisi, 5)]! + (dy < -0.35 ? 0.16 : 0)), 0];
+  }
+  return dasarPermata(x, y, t, W, H);
+};
+
+const AMPLOP = benda([0.06, 0.18, 0.15, 0.015, -0.18], [0.31, 0.31, 0.18, 0.015, 0.14], [0.55, 0.52, 0.09, 0.015, -0.2], [0.6, 0.07, 0.11, 0.015, -0.1], [0.82, 0.95, 0.15, 0.015, 0.2], [0.9, 0.25, 0.13, 0.015, -0.25]);
+const surat: Pelukis = (x, y, t, W, H) => {
+  const u = Math.min(H, W * 1.1);
+  for (const b of AMPLOP) {
+    const [cx, cy] = letak(b, t, W, H, u), R = b.r * u, a = b.sudut + Math.sin(t * 0.45 + b.fase) * 0.1, X = x - cx, Y = y - cy;
+    const dx = (X * Math.cos(a) + Y * Math.sin(a)) / R, dy = (Y * Math.cos(a) - X * Math.sin(a)) / (R * 0.66), g = 9 / R;
+    if (Math.abs(dx) > 1 || Math.abs(dy) > 1) continue;
+    if (Math.hypot(dx, (dy - 0.12) * 0.66) < 0.17) return [0.95, 1]; // segel
+    const lipat = 0.2 - Math.abs(dx) * 1.2;
+    if (Math.abs(dx) > 1 - g || Math.abs(dy) > 1 - g * 1.5 || Math.abs(dy - lipat) < g * 1.3) return [0.9, 0];
+    return [dy < lipat ? 0.42 : dy > 1.35 - (1 - Math.abs(dx)) * 1.1 ? 0.3 : 0.17, 0];
+  }
+  return dasarSurat(x, y, t, W, H);
+};
+
+const IKAN = benda([0.02, 0.13, 0.1, 0.05, 0], [0.11, 0.36, 0.13, 0.05, 0], [0.24, 0.17, 0.12, 0.05, 1], [0.36, 0.38, 0.09, 0.05, 0], [0.47, 0.14, 0.11, 0.05, 0], [0.59, 0.34, 0.12, 0.05, 1], [0.7, 0.12, 0.1, 0.05, 0], [0.8, 0.37, 0.11, 0.05, 0], [0.9, 0.16, 0.13, 0.05, 1], [0.6, 0.95, 0.08, 0.05, 0]);
+const laut: Pelukis = (x, y, t, W, H) => {
+  const u = Math.min(H, W * 1.1);
+  for (const b of IKAN) {
+    const [cx, cy] = letak(b, t, W, H, u), R = b.r * u, dx = (x - cx) / R;
+    if (dx < -1.75 || dx > 1.05) continue;
+    const dy = (y - cy) / R + Math.sin(t * 5 + b.fase - dx * 1.6) * 0.1 * jepit(0.5 - dx * 0.6);
+    const w = b.sudut ? 1 : 0;
+    if (Math.hypot(dx - 0.62, dy + 0.1) < 0.1) return [0.04, 0];
+    const d = dx * dx + (dy / 0.46) ** 2;
+    if (d < 1) return [jepit(0.84 - dy * 0.75 - (dx < 0.35 && Math.sin(dx * 15 + Math.abs(dy) * 9) > 0.35 ? 0.34 : 0)), w];
+    if (dx < -0.82 && Math.abs(dy) < (-dx - 0.75) * 0.62) return [0.62, w];
+  }
+  for (let k = 0; k < 4; k++) {
+    const m = H * (0.5 + k * 0.15) + Math.sin(x * 0.009 + t * (0.7 - k * 0.1) + k * 2) * H * 0.026 + Math.sin(x * 0.021 - t * 0.5 + k) * H * 0.012;
+    if (Math.abs(y - m) < 9) return [0.6 - k * 0.07, 0];
+  }
+  return y > H * 0.5 ? [0.05, 0] : TIADA;
+};
+
+const kode: Pelukis = (x, y, t, W) => {
+  const v = Math.sin(x / W * 9 + t * 0.5) + Math.sin(y * 0.012 - t * 0.35) + Math.sin((x + y) * 0.006 + t * 0.25);
+  return [jepit(v * 0.34 - 0.12), v > 2.2 ? 1 : 0];
+};
+const PELUKIS: Record<NamaMotif, Pelukis> = { obat, jepang, permata, surat, laut, kode };
+
+/** Latar kartu proyek: satu gambar bergerak yang tersusun dari simbol kode. */
+export class Motif {
+  private g: CanvasRenderingContext2D; private lukis: Pelukis; private cetakan: HTMLCanvasElement;
+  private W = 0; private H = 0; private teks = { x: 0, y: 0 }; private layar = { a: 0, b: 0, c: 0, d: 0 }; private lalu = -1; private hangat = 0;
+
+  constructor(private el: HTMLCanvasElement, nama: string | undefined, tinta: string, aksen: string) {
+    this.g = el.getContext('2d')!;
+    this.lukis = PELUKIS[nama as NamaMotif] ?? kode;
+    this.cetakan = document.createElement('canvas');
+    this.cetakan.width = S * TANGGA.length; this.cetakan.height = S * 2;
+    const c = this.cetakan.getContext('2d')!;
+    c.font = `700 ${S * 0.8}px "Geist Mono", monospace`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    [tinta, aksen].forEach((w, b) => { c.fillStyle = w; [...TANGGA].forEach((h, i) => c.fillText(h, S * (i + 0.5), S * (b + 0.5))); });
+    this.pas();
+  }
+
+  pas() {
+    const { el } = this, dpr = Math.min(devicePixelRatio || 1, 1.5);
+    this.W = el.clientWidth; this.H = el.clientHeight;
+    el.width = Math.round(this.W * dpr); el.height = Math.round(this.H * dpr);
+    this.g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const isi = el.parentElement!.querySelector<HTMLElement>(':scope > div')!;
+    this.teks = { x: isi.offsetLeft + isi.offsetWidth, y: isi.offsetTop };
+    const s = el.parentElement!.querySelector<HTMLElement>('.shot')!, tengah = matchMedia('(max-width:860px)').matches ? 0 : s.offsetHeight / 2;
+    // petak yang selalu tertutup tangkapan layar tidak perlu digambar; tepinya disisakan karena gambarnya miring saat masuk
+    this.layar = { a: s.offsetLeft + 60, b: s.offsetTop - tengah + 60, c: s.offsetLeft + s.offsetWidth - 60, d: s.offsetTop - tengah + s.offsetHeight - 60 };
+    this.lalu = -1;
+    if (diam) this.gambar(3);
+  }
+
+  gambar(t: number) {
+    if (t - this.lalu < 0.03 && this.lalu >= 0) return; // cukup 30 gambar per detik
+    const r = this.el.getBoundingClientRect(), { g, W, H, teks, layar } = this;
+    if (!W || r.bottom < 0 || r.top > innerHeight) return;
+    const atas = this.el.parentElement!.nextElementSibling;
+    if (atas && atas.getBoundingClientRect().top < r.top + 24) return; // sudah tertumpuk kartu berikutnya
+    this.lalu = t;
+    const k = r.width / W, mx = (kursor.x - r.left) / k, my = (kursor.y - r.top) / k;
+    this.hangat += ((kursor.aktif ? 1 : 0) - this.hangat) * 0.12;
+    g.clearRect(0, 0, W, H);
+    for (let y = PETAK_Y / 2; y < H; y += PETAK_Y) for (let x = PETAK_X / 2; x < W; x += PETAK_X) {
+      if (x > layar.a && x < layar.c && y > layar.b && y < layar.d) { x += Math.floor((layar.c - x) / PETAK_X) * PETAK_X; continue; }
+      let px = x, py = y, dekat = 0;
+      if (this.hangat > 0.02) { // kursor seperti lensa: gambar di bawahnya terdorong ke luar
+        const dx = x - mx, dy = y - my, d2 = dx * dx + dy * dy;
+        if (d2 < 28900) { dekat = (1 - Math.sqrt(d2) / 170) * this.hangat; px -= dx * dekat * 0.7; py -= dy * dekat * 0.7; }
+      }
+      const [v, w] = this.lukis(px, py, t, W, H), terang = Math.max(v, dekat * 0.35);
+      if (terang < 0.04) continue;
+      // di belakang tulisan, gambarnya diredupkan
+      const tutup = jepit((y - teks.y + 70) / 90) * jepit((teks.x + 90 - x) / 110);
+      g.globalAlpha = (0.1 + 0.5 * terang + dekat * 0.25) * (1 - 0.8 * tutup);
+      g.drawImage(this.cetakan, Math.min(TANGGA.length - 1, Math.floor(terang * TANGGA.length)) * S, w * S, S, S, x - 7.5, y - 7.5, 15, 15);
+    }
+    g.globalAlpha = 1;
+  }
+}
