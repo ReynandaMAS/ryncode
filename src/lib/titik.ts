@@ -3,7 +3,7 @@ const FRAG = 'precision mediump float;uniform sampler2D t;uniform vec2 n;varying
 
 /** Menggambar ribuan simbol dalam satu perintah ke kartu grafis. */
 export class Titik {
-  private gl: WebGLRenderingContext | null; private isi = new Float32Array(4096); private n = 0;
+  private gl: WebGLRenderingContext | null; private isi = [new Float32Array(16384), new Float32Array(16384)]; private n = [0, 0];
   private u?: WebGLUniformLocation | null; private s?: WebGLUniformLocation | null; private kisi?: WebGLUniformLocation | null;
   private tekstur: { t: WebGLTexture; sisi: number; kolom: number; baris: number }[] = [];
 
@@ -31,22 +31,27 @@ export class Titik {
     this.tekstur[i] = { t, sisi: gambar.width / kolom, kolom, baris };
   }
 
-  mulai() { const { gl, el } = this; this.n = 0; if (gl) { gl.viewport(0, 0, el.width, el.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(this.u!, el.width, el.height); } }
+  mulai() { this.n = [0, 0]; }
 
-  /** x dan y dalam piksel kanvas, di tengah simbol. */
-  taruh(x: number, y: number, simbol: number, warna: number, alfa: number) {
-    if (this.n + 4 > this.isi.length) { const b = new Float32Array(this.isi.length * 2); b.set(this.isi); this.isi = b; }
-    const { isi } = this; isi[this.n++] = x; isi[this.n++] = y; isi[this.n++] = simbol + warna * 16; isi[this.n++] = alfa;
+  /** Mencatat satu simbol untuk lembar ke-i. x dan y dalam piksel kanvas, di tengah simbol. */
+  taruh(i: number, x: number, y: number, simbol: number, warna: number, alfa: number) {
+    let b = this.isi[i]!, n = this.n[i]!;
+    if (n + 4 > b.length) { const c = new Float32Array(b.length * 2); c.set(b); this.isi[i] = b = c; }
+    b[n++] = x; b[n++] = y; b[n++] = simbol + warna * 16; b[n++] = alfa;
+    this.n[i] = n;
   }
 
-  /** Menggambar semua yang sudah ditaruh dengan lembar ke-i. */
-  gambar(i: number) {
-    const { gl } = this, l = this.tekstur[i];
-    if (gl && l && this.n) {
+  /** Menggambar semua yang sudah dicatat sekaligus. */
+  tampilkan() {
+    const { gl, el } = this;
+    if (!gl) return;
+    gl.viewport(0, 0, el.width, el.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(this.u!, el.width, el.height);
+    this.tekstur.forEach((l, i) => {
+      const n = this.n[i]!;
+      if (!n) return;
       gl.bindTexture(gl.TEXTURE_2D, l.t); gl.uniform1f(this.s!, l.sisi); gl.uniform2f(this.kisi!, l.kolom, l.baris);
-      gl.bufferData(gl.ARRAY_BUFFER, this.isi.subarray(0, this.n), gl.DYNAMIC_DRAW); gl.drawArrays(gl.POINTS, 0, this.n / 4);
-    }
-    this.n = 0;
+      gl.bufferData(gl.ARRAY_BUFFER, this.isi[i]!.subarray(0, n), gl.DYNAMIC_DRAW); gl.drawArrays(gl.POINTS, 0, n / 4);
+    });
   }
 
   buang() { setTimeout(() => { if (!this.el.isConnected) this.gl?.getExtension('WEBGL_lose_context')?.loseContext(); }, 500); }

@@ -27,10 +27,6 @@ if (lenis) {
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
 }
-let terakhir = -1e9;
-addEventListener('scroll', () => { terakhir = performance.now(); }, { passive: true });
-/** true selama halaman bergerak, sampai sesaat setelah berhenti. */
-export const menggulir = () => performance.now() - terakhir < 90;
 history.scrollRestoration = 'manual';
 export const keAtas = (halus = false) => {
   if (lenis) lenis.scrollTo(0, halus ? { duration: 1.4 } : { immediate: true, force: true });

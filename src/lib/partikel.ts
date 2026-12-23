@@ -97,7 +97,8 @@ export class Partikel {
   }
 
   gambar(waktu: number) {
-    if (pindah.jalan || pindah.tertutup) { this.lalu = waktu; return; }
+    if (pindah.tertutup && waktu - this.lalu < 0.03) return; // hampir semua tertutup kartu, cukup setengahnya
+    if (pindah.jalan) { this.lalu = waktu; return; }
     const { g, W, H } = this, dt = Math.min(0.05, waktu - this.lalu || 0.016);
     this.lalu = waktu;
     const geser = scrollY - this.gulir; this.gulir = scrollY;
