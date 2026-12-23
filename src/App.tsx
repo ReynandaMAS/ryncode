@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useLocation } from 'react-router-dom';
+import { Latar } from './komponen/Latar';
 import { Navigasi } from './komponen/Navigasi';
 import { HalamanBebas, HalamanTulisan } from './halaman/Bacaan';
 import { Blog } from './halaman/Blog';
@@ -65,6 +66,7 @@ export function App() {
 
   return (
     <>
+      <Latar />
       <Navigasi aktif={rute?.menu} alamat={tampil} />
       <main key={tampil} ref={main}><Isi rute={rute} /></main>
       <div className="curtain" aria-hidden="true" ref={tirai}><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="#2b3d4e" d="M0 100V100Q50 100 100 100V100z" /></svg><b /></div>

@@ -3,7 +3,9 @@
     "nama": "Reynanda Mayuda Atila Surya",
     "logo": "ryncode",
     "deskripsi": "Portfolio of Reynanda Mayuda Atila Surya: backend, software and cloud engineer.",
-    "footer": "Built by Reynanda Mayuda Atila Surya. ©2026"
+    "footer": "Built by Reynanda Mayuda Atila Surya. ©2026",
+    "partikel": true,
+    "partikel_kode": ["const ide = \"website\";", "SELECT * FROM skill;", "return <Portofolio />;", "git push origin main", "php artisan serve", "if (siap) deploy();", "while (true) belajar();", "npm run build", "echo \"Halo, dunia\";"]
   },
   "menu": [
     {

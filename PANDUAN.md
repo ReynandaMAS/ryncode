@@ -88,6 +88,10 @@ Gambarnya diunggah ke folder `img`, ukuran 1200 x 750. Proyek API masuk ke `daft
 }
 ```
 
+## Partikel kode di latar
+
+Di bagian `"situs"` paling atas: `partikel` diisi `false` untuk mematikannya, dan `partikel_kode` berisi baris kode yang sesekali terbentuk. Paling enak dilihat kalau tiap baris di bawah 28 huruf. Pakai `\"` untuk tanda kutip di dalamnya.
+
 ## Halaman Joki Web
 
 - `whatsapp`: isi nomornya, misalnya `"081234567890"`. Tombol WhatsApp muncul setelah nomor diisi. Selama kosong, kiriman lewat email dari halaman Contact.
