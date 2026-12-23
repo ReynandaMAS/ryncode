@@ -1,11 +1,12 @@
+import { Gadis } from './gadis';
 import { diam, kursor } from './gerak';
 
 export type NamaMotif = 'obat' | 'jepang' | 'permata' | 'surat' | 'laut' | 'kode';
-/** Terang 0..1, dan warna: 0 tinta, 1 aksen. */
-type Hasil = [terang: number, warna: 0 | 1];
+/** Terang 0..1, dan warna: 0 tinta, 1 aksen, 2 krem. */
+type Hasil = [terang: number, warna: 0 | 1 | 2];
 type Pelukis = (x: number, y: number, t: number, W: number, H: number) => Hasil;
 
-const TANGGA = '.:-=+*x#%@', PETAK_X = 8, PETAK_Y = 11, S = 32;
+const TANGGA = '.:-=+*x#%@', S = 32;
 const jepit = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const putar = (v: number, n: number) => ((v % n) + n) % n;
 const TIADA: Hasil = [0, 0];
@@ -49,6 +50,8 @@ const obat: Pelukis = (x, y, t, W, H) => {
   return dasarObat(x, y, t, W, H);
 };
 
+/** Tengah wajah dan ukurannya. Di HP ia mengintip di antara tangkapan layar dan judul. */
+const letakGadis = (W: number, H: number) => (W < 700 ? { cx: W * 0.74, cy: H * 0.535, s: W / 430 } : { cx: Math.min(W * 0.2, 340), cy: H * 0.31, s: Math.min(H * 0.0027, W * 0.0019) });
 const jepang: Pelukis = (x, y, t, W, H) => {
   // kelopak yang gugur
   for (let i = 0; i < 12; i++) {
@@ -66,8 +69,8 @@ const jepang: Pelukis = (x, y, t, W, H) => {
     }
     return [0.06, 0];
   }
-  const R = Math.min(H * 0.27, W * 0.2), d = Math.hypot(x - W * 0.235, y - H * 0.33 - Math.sin(t * 0.4) * 5) / R;
-  if (d < 1) return [0.7 + 0.3 * (1 - d) - ((y / 14 | 0) % 5 === 0 ? 0.3 : 0), 1];
+  const { cx, cy, s } = letakGadis(W, H), R = s * 118, d = Math.hypot(x - cx, y - cy + s * 6 - Math.sin(t * 0.4) * 5) / R;
+  if (d < 1) return [0.52 + 0.12 * (1 - d) - (Math.floor(y / 9) % 6 === 0 ? 0.3 : 0), 1];
   return TIADA;
 };
 
@@ -134,16 +137,17 @@ const PELUKIS: Record<NamaMotif, Pelukis> = { obat, jepang, permata, surat, laut
 /** Latar kartu proyek: satu gambar bergerak yang tersusun dari simbol kode. */
 export class Motif {
   private g: CanvasRenderingContext2D; private lukis: Pelukis; private cetakan: HTMLCanvasElement;
-  private W = 0; private H = 0; private teks = { x: 0, y: 0 }; private layar = { a: 0, b: 0, c: 0, d: 0 }; private lalu = -1; private hangat = 0;
+  private W = 0; private H = 0; private teks = { x: 0, y: 0 }; private layar = { a: 0, b: 0, c: 0, d: 0 }; private lalu = -1; private px = 8; private py = 11; private gadis?: Gadis; private hangat = 0;
 
   constructor(private el: HTMLCanvasElement, nama: string | undefined, tinta: string, aksen: string) {
     this.g = el.getContext('2d')!;
     this.lukis = PELUKIS[nama as NamaMotif] ?? kode;
+    if (nama === 'jepang') this.gadis = new Gadis();
     this.cetakan = document.createElement('canvas');
-    this.cetakan.width = S * TANGGA.length; this.cetakan.height = S * 2;
+    this.cetakan.width = S * TANGGA.length; this.cetakan.height = S * 3;
     const c = this.cetakan.getContext('2d')!;
     c.font = `700 ${S * 0.8}px "Geist Mono", monospace`; c.textAlign = 'center'; c.textBaseline = 'middle';
-    [tinta, aksen].forEach((w, b) => { c.fillStyle = w; [...TANGGA].forEach((h, i) => c.fillText(h, S * (i + 0.5), S * (b + 0.5))); });
+    [tinta, aksen, '#fff4e4'].forEach((w, b) => { c.fillStyle = w; [...TANGGA].forEach((h, i) => c.fillText(h, S * (i + 0.5), S * (b + 0.5))); });
     this.pas();
   }
 
@@ -152,6 +156,8 @@ export class Motif {
     this.W = el.clientWidth; this.H = el.clientHeight;
     el.width = Math.round(this.W * dpr); el.height = Math.round(this.H * dpr);
     this.g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const kecil = this.W < 700;
+    [this.px, this.py] = this.gadis && !kecil ? [7.2, 9.9] : [8, 11];
     const isi = el.parentElement!.querySelector<HTMLElement>(':scope > div')!;
     this.teks = { x: isi.offsetLeft + isi.offsetWidth, y: isi.offsetTop };
     const s = el.parentElement!.querySelector<HTMLElement>('.shot')!, tengah = matchMedia('(max-width:860px)').matches ? 0 : s.offsetHeight / 2;
@@ -171,6 +177,20 @@ export class Motif {
     const k = r.width / W, mx = (kursor.x - r.left) / k, my = (kursor.y - r.top) / k;
     this.hangat += ((kursor.aktif ? 1 : 0) - this.hangat) * 0.12;
     g.clearRect(0, 0, W, H);
+    const PETAK_X = this.px, PETAK_Y = this.py, u = PETAK_X * 1.9, { gadis } = this;
+    let tutupi = (_x: number, _y: number) => false;
+    if (gadis) {
+      // karakternya memakai petak yang lebih rapat daripada latarnya
+      const l = letakGadis(W, H), hx = W < 700 ? 3 : 4.4, hy = hx * 1.32, x0 = l.cx - 112 * l.s, y0 = l.cy - 130 * l.s, n = Math.ceil(224 * l.s / hx), m = Math.ceil(322 * l.s / hy), h = hx * 2;
+      gadis.siap(t, n, m, hx, hy, l.cx - x0, l.cy - y0, l.s, mx - x0, my - y0, kursor.aktif && mx > -W && mx < W * 2);
+      tutupi = (x, y) => !!gadis.baca(Math.floor((x - x0) / hx), Math.floor((y - y0) / hy));
+      for (let b = 0; b < m; b++) for (let a = 0; a < n; a++) {
+        const o = gadis.baca(a, b), x = x0 + (a + 0.5) * hx, y = y0 + (b + 0.5) * hy;
+        if (!o || y > H + 5 || (x > layar.a && x < layar.c && y > layar.b && y < layar.d)) continue;
+        g.globalAlpha = (0.32 + 0.68 * o[0]) * (1 - 0.86 * jepit((y - teks.y + 70) / 90) * jepit((teks.x + 90 - x) / 110));
+        g.drawImage(this.cetakan, Math.min(TANGGA.length - 1, Math.floor(o[0] * TANGGA.length)) * S, o[1] * S, S, S, x - h / 2, y - h / 2, h, h);
+      }
+    }
     for (let y = PETAK_Y / 2; y < H; y += PETAK_Y) for (let x = PETAK_X / 2; x < W; x += PETAK_X) {
       if (x > layar.a && x < layar.c && y > layar.b && y < layar.d) { x += Math.floor((layar.c - x) / PETAK_X) * PETAK_X; continue; }
       let px = x, py = y, dekat = 0;
@@ -178,12 +198,13 @@ export class Motif {
         const dx = x - mx, dy = y - my, d2 = dx * dx + dy * dy;
         if (d2 < 28900) { dekat = (1 - Math.sqrt(d2) / 170) * this.hangat; px -= dx * dekat * 0.7; py -= dy * dekat * 0.7; }
       }
+      if (gadis && tutupi(x, y)) continue;
       const [v, w] = this.lukis(px, py, t, W, H), terang = Math.max(v, dekat * 0.35);
       if (terang < 0.04) continue;
       // di belakang tulisan, gambarnya diredupkan
       const tutup = jepit((y - teks.y + 70) / 90) * jepit((teks.x + 90 - x) / 110);
       g.globalAlpha = (0.1 + 0.5 * terang + dekat * 0.25) * (1 - 0.8 * tutup);
-      g.drawImage(this.cetakan, Math.min(TANGGA.length - 1, Math.floor(terang * TANGGA.length)) * S, w * S, S, S, x - 7.5, y - 7.5, 15, 15);
+      g.drawImage(this.cetakan, Math.min(TANGGA.length - 1, Math.floor(terang * TANGGA.length)) * S, w * S, S, S, x - u / 2, y - u / 2, u, u);
     }
     g.globalAlpha = 1;
   }

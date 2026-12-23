@@ -162,7 +162,7 @@ body:has(.blue){background:var(--deep)}.blue .lead{font-size:clamp(34px,4.4vw,70
 .hero .wide{display:none}.hero .slim{display:flex}
 .links{display:none}.burger{display:block}
 .who{top:92px;max-width:calc(100% - 200px)}.who p{font-size:17px}.roles{top:90px;font-size:14px;line-height:1.6}
-.card{height:min(calc(100svh - 20px),620px)}.shot{left:22px;right:22px;width:auto;top:22px;translate:none}.card div{width:auto;right:22px}.card p{margin-top:12px}.go{margin-top:18px;padding:12px 20px}
+.card{height:min(calc(100svh - 20px),710px)}.shot{left:22px;right:22px;width:auto;top:22px;translate:none}.card div{width:auto;right:22px}.card p{margin-top:12px}.go{margin-top:18px;padding:12px 20px}
 .posts{grid-template-columns:minmax(0,1fr)}.top{display:block}.top .txt{padding-top:22px}.top b{font-size:30px}
 .year{bottom:0}.next:not(.long) .big{font-size:min(11.4vw,60px);gap:14px}.next .big svg{width:.5em;height:.5em}
 }
