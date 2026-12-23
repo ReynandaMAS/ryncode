@@ -1,5 +1,6 @@
 import { Gadis } from './gadis';
-import { diam, kursor, pindah } from './gerak';
+import { diam, kursor, menggulir, pindah } from './gerak';
+import { Titik } from './titik';
 
 export type NamaMotif = 'obat' | 'jepang' | 'permata' | 'surat' | 'laut' | 'kode';
 /** Terang 0..1, dan warna: 0 tinta, 1 aksen, 2 krem. */
@@ -12,11 +13,16 @@ const putar = (v: number, n: number) => ((v % n) + n) % n;
 const TIADA: Hasil = [0, 0];
 
 /** Benda yang mengalir melintasi kartu lalu muncul lagi di sisi seberang. */
-interface Benda { x: number; y: number; r: number; laju: number; sudut: number; fase: number }
+interface Benda { x: number; y: number; r: number; laju: number; sudut: number; fase: number; cx?: number; cy?: number; untuk?: number }
 const benda = (...d: [number, number, number, number, number][]): Benda[] => d.map(([x, y, r, laju, sudut], i) => ({ x, y, r, laju, sudut, fase: i * 1.9 }));
 const letak = (b: Benda, t: number, W: number, H: number, u: number) => {
-  const tepi = b.r * u * 2.4, L = W + tepi * 2;
-  return [putar((b.x + 0.09) * L + t * b.laju * u, L) - tepi, b.y * H + Math.sin(t * 0.55 + b.fase) * u * 0.022] as const;
+  if (b.untuk !== t) { // cukup dihitung sekali untuk tiap gambar
+    const tepi = b.r * u * 2.4, L = W + tepi * 2;
+    b.untuk = t;
+    b.cx = putar((b.x + 0.09) * L + t * b.laju * u, L) - tepi;
+    b.cy = b.y * H + Math.sin(t * 0.55 + b.fase) * u * 0.022;
+  }
+  return b as { cx: number; cy: number };
 };
 
 /** Tekstur tipis yang mengisi sela di antara benda. */
@@ -38,7 +44,7 @@ const KAPSUL = benda([0.05, 0.16, 0.105, 0.018, -0.5], [0.3, 0.3, 0.12, 0.018, 0
 const obat: Pelukis = (x, y, t, W, H) => {
   const u = Math.min(H, W * 1.1);
   for (const b of KAPSUL) {
-    const [cx, cy] = letak(b, t, W, H, u), R = b.r * u * 0.62, P = b.r * u * 0.95;
+    const { cx, cy } = letak(b, t, W, H, u), R = b.r * u * 0.62, P = b.r * u * 0.95;
     const dx = x - cx, dy = y - cy;
     if (Math.abs(dx) > R + P || Math.abs(dy) > R + P) continue;
     const a = b.sudut + Math.sin(t * 0.3 + b.fase) * 0.35, c = Math.cos(a), s = Math.sin(a);
@@ -78,7 +84,7 @@ const PERMATA = benda([0.07, 0.2, 0.13, 0.014, 0], [0.25, 0.4, 0.085, 0.014, 1],
 const permata: Pelukis = (x, y, t, W, H) => {
   const u = Math.min(H, W * 1.1);
   for (const b of PERMATA) {
-    const [cx, cy] = letak(b, t, W, H, u), R = b.r * u, dx = (x - cx) / R, dy = (y - cy) / R;
+    const { cx, cy } = letak(b, t, W, H, u), R = b.r * u, dx = (x - cx) / R, dy = (y - cy) / R;
     if (Math.abs(dx) > 1.05 || Math.abs(dy) > 1.05) continue;
     if (b.sudut) { // koin yang berputar pada porosnya
       const c = Math.cos(t * 0.9 + b.fase), e = Math.max(0.12, Math.abs(c)), d = Math.hypot(dx / e, dy);
@@ -97,7 +103,7 @@ const AMPLOP = benda([0.06, 0.18, 0.15, 0.015, -0.18], [0.31, 0.31, 0.18, 0.015,
 const surat: Pelukis = (x, y, t, W, H) => {
   const u = Math.min(H, W * 1.1);
   for (const b of AMPLOP) {
-    const [cx, cy] = letak(b, t, W, H, u), R = b.r * u, a = b.sudut + Math.sin(t * 0.45 + b.fase) * 0.1, X = x - cx, Y = y - cy;
+    const { cx, cy } = letak(b, t, W, H, u), R = b.r * u, a = b.sudut + Math.sin(t * 0.45 + b.fase) * 0.1, X = x - cx, Y = y - cy;
     const dx = (X * Math.cos(a) + Y * Math.sin(a)) / R, dy = (Y * Math.cos(a) - X * Math.sin(a)) / (R * 0.66), g = 9 / R;
     if (Math.abs(dx) > 1 || Math.abs(dy) > 1) continue;
     if (Math.hypot(dx, (dy - 0.12) * 0.66) < 0.17) return [0.95, 1]; // segel
@@ -112,7 +118,7 @@ const IKAN = benda([0.02, 0.13, 0.1, 0.05, 0], [0.11, 0.36, 0.13, 0.05, 0], [0.2
 const laut: Pelukis = (x, y, t, W, H) => {
   const u = Math.min(H, W * 1.1);
   for (const b of IKAN) {
-    const [cx, cy] = letak(b, t, W, H, u), R = b.r * u, dx = (x - cx) / R;
+    const { cx, cy } = letak(b, t, W, H, u), R = b.r * u, dx = (x - cx) / R;
     if (dx < -1.75 || dx > 1.05) continue;
     const dy = (y - cy) / R + Math.sin(t * 5 + b.fase - dx * 1.6) * 0.1 * jepit(0.5 - dx * 0.6);
     const w = b.sudut ? 1 : 0;
@@ -136,15 +142,14 @@ const PELUKIS: Record<NamaMotif, Pelukis> = { obat, jepang, permata, surat, laut
 
 /** Latar kartu proyek: satu gambar bergerak yang tersusun dari simbol kode. */
 export class Motif {
-  private g: CanvasRenderingContext2D; private lukis: Pelukis; private cetakan: HTMLCanvasElement;
-  private W = 0; private H = 0; private teks = { x: 0, y: 0 }; private layar = { a: 0, b: 0, c: 0, d: 0 }; private cetakanRapat: HTMLCanvasElement; private warna: string[]; private dpr = 1; private beban = 0; private lalu = -1; private px = 8; private py = 11; private gadis?: Gadis; private hangat = 0;
+  private g: Titik; private lukis: Pelukis;
+  private W = 0; private H = 0; private teks = { x: 0, y: 0 }; private layar = { a: 0, b: 0, c: 0, d: 0 }; private warna: string[]; private dpr = 1; private lalu = -1; private px = 8; private py = 11; private gadis?: Gadis; private hangat = 0;
 
   constructor(private el: HTMLCanvasElement, nama: string | undefined, tinta: string, aksen: string) {
-    this.g = el.getContext('2d')!;
+    this.g = new Titik(el);
     this.lukis = PELUKIS[nama as NamaMotif] ?? kode;
     if (nama === 'jepang') this.gadis = new Gadis();
     this.warna = [tinta, aksen, '#fff4e4'];
-    this.cetakan = this.cetakanRapat = document.createElement('canvas');
     this.pas();
   }
 
@@ -161,12 +166,11 @@ export class Motif {
     const { el } = this, dpr = Math.min(devicePixelRatio || 1, 1.5);
     this.W = el.clientWidth; this.H = el.clientHeight;
     el.width = Math.round(this.W * dpr); el.height = Math.round(this.H * dpr);
-    this.g.setTransform(dpr, 0, 0, dpr, 0, 0);
     const kecil = this.W < 700;
     this.dpr = dpr;
     [this.px, this.py] = this.gadis && !kecil ? [7.2, 9.9] : [8, 11];
-    this.cetakan = this.cetak(Math.round(this.px * 1.9 * dpr));
-    if (this.gadis) this.cetakanRapat = this.cetak(Math.round((kecil ? 6 : 8.8) * dpr));
+    this.g.lembar(0, this.cetak(Math.round(this.px * 1.9 * dpr)), TANGGA.length, 3);
+    if (this.gadis) this.g.lembar(1, this.cetak(Math.round((kecil ? 6 : 8.8) * dpr)), TANGGA.length, 3);
     const isi = el.parentElement!.querySelector<HTMLElement>(':scope > div')!;
     this.teks = { x: isi.offsetLeft + isi.offsetWidth, y: isi.offsetTop };
     const s = el.parentElement!.querySelector<HTMLElement>('.shot')!, tengah = matchMedia('(max-width:860px)').matches ? 0 : s.offsetHeight / 2;
@@ -177,10 +181,8 @@ export class Motif {
   }
 
   gambar(t: number) {
-    if (pindah.jalan && this.lalu >= 0) return;
-    // cukup 30 gambar per detik, dan lebih jarang lagi di perangkat yang kewalahan
-    if (this.lalu >= 0 && t - this.lalu < Math.max(0.03, Math.min(0.12, this.beban * 4))) return;
-    const mulai = performance.now();
+    if (this.lalu >= 0 && (pindah.jalan || menggulir())) return;
+    if (this.lalu >= 0 && t - this.lalu < 0.03) return; // cukup 30 gambar per detik
     const r = this.el.getBoundingClientRect(), { g, W, H, teks, layar } = this;
     if (!W || r.bottom < 0 || r.top > innerHeight) return;
     const atas = this.el.parentElement!.nextElementSibling;
@@ -188,21 +190,20 @@ export class Motif {
     this.lalu = t;
     const k = r.width / W, mx = (kursor.x - r.left) / k, my = (kursor.y - r.top) / k;
     this.hangat += ((kursor.aktif ? 1 : 0) - this.hangat) * 0.12;
-    g.clearRect(0, 0, W, H);
-    const PETAK_X = this.px, PETAK_Y = this.py, u = PETAK_X * 1.9, { gadis } = this;
-    const S = this.cetakan.height / 3, R = this.cetakanRapat.height / 3, bulat = (v: number) => Math.round(v * this.dpr) / this.dpr;
+    g.mulai();
+    const PETAK_X = this.px, PETAK_Y = this.py, { gadis, dpr } = this, simbol = (v: number) => Math.min(TANGGA.length - 1, Math.floor(v * TANGGA.length));
     let tutupi = (_x: number, _y: number) => false;
     if (gadis) {
       // karakternya memakai petak yang lebih rapat daripada latarnya
-      const l = letakGadis(W, H), hx = W < 700 ? 3 : 4.4, hy = hx * 1.32, x0 = l.cx - 112 * l.s, y0 = l.cy - 130 * l.s, n = Math.ceil(224 * l.s / hx), m = Math.ceil(322 * l.s / hy), h = hx * 2;
+      const l = letakGadis(W, H), hx = W < 700 ? 3 : 4.4, hy = hx * 1.32, x0 = l.cx - 112 * l.s, y0 = l.cy - 130 * l.s, n = Math.ceil(224 * l.s / hx), m = Math.ceil(322 * l.s / hy);
       gadis.siap(t, n, m, hx, hy, l.cx - x0, l.cy - y0, l.s, mx - x0, my - y0, kursor.aktif && mx > -W && mx < W * 2);
       tutupi = (x, y) => !!gadis.baca(Math.floor((x - x0) / hx), Math.floor((y - y0) / hy));
       for (let b = 0; b < m; b++) for (let a = 0; a < n; a++) {
         const o = gadis.baca(a, b), x = x0 + (a + 0.5) * hx, y = y0 + (b + 0.5) * hy;
         if (!o || y > H + 5 || (x > layar.a && x < layar.c && y > layar.b && y < layar.d)) continue;
-        g.globalAlpha = (0.32 + 0.68 * o[0]) * (1 - 0.86 * jepit((y - teks.y + 70) / 90) * jepit((teks.x + 90 - x) / 110));
-        g.drawImage(this.cetakanRapat, Math.min(TANGGA.length - 1, Math.floor(o[0] * TANGGA.length)) * R, o[1] * R, R, R, bulat(x - h / 2), bulat(y - h / 2), R / this.dpr, R / this.dpr);
+        g.taruh(x * dpr, y * dpr, simbol(o[0]), o[1], (0.32 + 0.68 * o[0]) * (1 - 0.86 * jepit((y - teks.y + 70) / 90) * jepit((teks.x + 90 - x) / 110)));
       }
+      g.gambar(1);
     }
     for (let y = PETAK_Y / 2; y < H; y += PETAK_Y) for (let x = PETAK_X / 2; x < W; x += PETAK_X) {
       if (x > layar.a && x < layar.c && y > layar.b && y < layar.d) { x += Math.floor((layar.c - x) / PETAK_X) * PETAK_X; continue; }
@@ -216,10 +217,10 @@ export class Motif {
       if (terang < 0.04) continue;
       // di belakang tulisan, gambarnya diredupkan
       const tutup = jepit((y - teks.y + 70) / 90) * jepit((teks.x + 90 - x) / 110);
-      g.globalAlpha = (0.1 + 0.5 * terang + dekat * 0.25) * (1 - 0.8 * tutup);
-      g.drawImage(this.cetakan, Math.min(TANGGA.length - 1, Math.floor(terang * TANGGA.length)) * S, w * S, S, S, bulat(x - u / 2), bulat(y - u / 2), S / this.dpr, S / this.dpr);
+      g.taruh(x * dpr, y * dpr, simbol(terang), w, (0.1 + 0.5 * terang + dekat * 0.25) * (1 - 0.8 * tutup));
     }
-    g.globalAlpha = 1;
-    this.beban += ((performance.now() - mulai) / 1000 - this.beban) * 0.2;
+    g.gambar(0);
   }
+
+  buang() { this.g.buang(); }
 }
