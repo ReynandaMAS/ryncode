@@ -1,0 +1,117 @@
+# Panduan mengisi situs ryncode
+
+Semua menu dan isinya ada di `config.json`. Ubah file itu lewat File Manager hosting, simpan, lalu muat ulang situsnya. File lain tidak perlu disentuh.
+
+## Pemasangan pertama
+
+1. Cadangkan situs lama.
+2. Unggah dan ekstrak semua isi zip ke folder utama domain (`public_html`).
+3. Tempel isi `tambahkan-ke-htaccess.txt` ke file `.htaccess`. Tanpa langkah ini halaman yang ada sekarang tetap jalan, tetapi alamat menu dan tulisan baru akan 404 kalau dibuka langsung.
+
+Jangan hapus folder `jokiweb`.
+
+## Menambah menu
+
+Tambahkan satu blok di dalam `"menu"`. Urutannya sama dengan urutan di situs.
+
+```json
+{
+  "slug": "layanan",
+  "label": "Layanan",
+  "jenis": "halaman",
+  "tampil": true,
+  "isi": {
+    "judul": "Layanan",
+    "ringkasan": "Satu kalimat pembuka.",
+    "gambar": "",
+    "blok": [
+      { "judul": "Pembuatan website" },
+      { "teks": "Penjelasannya di sini." }
+    ]
+  }
+}
+```
+
+- `slug`: alamatnya, menjadi `ryncode.my.id/layanan`. Huruf kecil, angka, dan tanda hubung saja.
+- `label`: tulisan di menu.
+- `tampil`: `false` untuk menyembunyikan menu tanpa menghapus isinya.
+- `jenis`: bentuk halamannya, lihat tabel berikut.
+
+Menu contoh "Layanan" sudah tersedia. Ubah `"tampil"` menjadi `true` untuk mencobanya. Menu paling atas selalu menjadi halaman depan.
+
+| jenis | untuk | isi utamanya |
+|---|---|---|
+| `profil` | About | `foto`, `kalimat`, `keahlian`, `pernyataan`, `tentang`, `riwayat` |
+| `skill` | Skill | `kategori`, masing-masing punya `daftar` |
+| `proyek` | Portofolio | `kelompok` (tab), masing-masing punya `daftar` |
+| `sertifikat` | Certification | `daftar` |
+| `blog` | Blogs | `daftar` tulisan |
+| `kontak` | Contact | `email`, `kalimat`, `tautan` |
+| `halaman` | menu baru apa saja | `judul`, `ringkasan`, `gambar`, `blok` |
+
+## Menambah isi
+
+**Proyek**
+
+```json
+{
+  "nama": "Nama proyek",
+  "deskripsi": "Satu kalimat.",
+  "teknologi": "Laravel, MySQL",
+  "situs": "https://alamat.ryncode.my.id/",
+  "github": "https://github.com/ReynandaMAS",
+  "gambar": "img/web-proyek.webp",
+  "warna": "#40607f",
+  "warna_teks": "#fff"
+}
+```
+
+Gambarnya diunggah ke folder `img`, ukuran 1200 x 750. Proyek API masuk ke `daftar` di kelompok `API`.
+
+**Skill:** `{ "nama": "Docker", "dipakai": "Apotek POS" }`. Bagian `dipakai` boleh dihilangkan. Logo muncul otomatis kalau namanya ada di `icons.json`. Kalau tidak ada, tampil huruf pertamanya.
+
+**Riwayat kerja:** `mulai` dan `selesai` ditulis `"2024-08"`. Tulis `"sekarang"` kalau masih berjalan. `jenis`: `kerja`, `pelatihan`, atau `pendidikan`.
+
+**Tulisan blog**
+
+```json
+{
+  "slug": "judul-singkat",
+  "label": "Judul singkat",
+  "kategori": "Catatan masalah",
+  "judul": "Judul lengkap tulisan",
+  "ringkasan": "Satu atau dua kalimat.",
+  "gambar": "img/blog-judul.webp",
+  "isi": [
+    { "teks": "Paragraf pertama." }
+  ]
+}
+```
+
+## Blok untuk tulisan dan halaman
+
+| blok | contoh |
+|---|---|
+| paragraf | `{ "teks": "Isi paragraf." }` |
+| judul bagian | `{ "judul": "Kenapa bisa terjadi" }` |
+| daftar | `{ "poin": ["Satu", "Dua"] }` |
+| langkah bernomor | `{ "langkah": ["Pertama", "Kedua"] }` |
+| kode | `{ "kode": ["baris 1", "baris 2"] }` |
+| gambar | `{ "gambar": "img/foto.webp", "keterangan": "Teks kecil" }` |
+| tombol | `{ "tombol": "Hubungi saya", "url": "contact" }` |
+
+Di dalam teks bisa dipakai `*miring*`, `**tebal**`, `` `kode` ``, dan `[tautan](https://contoh.com)`.
+
+## Pertanyaan yang belum dijawab
+
+Di dua tulisan blog ada blok seperti ini:
+
+```json
+{ "pertanyaan": "Bagian mana yang paling sulit?", "jawaban": "" }
+```
+
+Pertanyaannya tidak pernah tampil di situs. Isi `jawaban`, dan jawabannya muncul sebagai paragraf.
+
+## Kalau situs menampilkan "Ada salah tulis di config.json"
+
+Biasanya ada koma yang kurang di antara dua blok, koma berlebih setelah blok terakhir, atau tanda kutip yang belum ditutup. Untuk memakai tanda kutip di dalam teks, tulis `\"`. Isi file bisa diperiksa di https://jsonlint.com sebelum disimpan. Simpan salinan `config.json` sebelum mengubahnya.

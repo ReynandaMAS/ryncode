@@ -1,0 +1,523 @@
+{
+  "situs": {
+    "nama": "Reynanda Mayuda Atila Surya",
+    "logo": "ryncode",
+    "deskripsi": "Portfolio of Reynanda Mayuda Atila Surya: backend, software and cloud engineer.",
+    "footer": "Built by Reynanda Mayuda Atila Surya. ©2026"
+  },
+  "menu": [
+    {
+      "slug": "about",
+      "label": "About",
+      "jenis": "profil",
+      "tampil": true,
+      "isi": {
+        "foto": "img/portrait.webp",
+        "kalimat": "Fullstack developer at CV ryncode.my.id, working with Oracle SQL at PT Alfamart Indonesia.",
+        "keahlian": ["Backend Engineer", "Software Engineer", "Cloud Engineer"],
+        "pernyataan": "I build software through the whole life cycle, from planning, analysis and design to development, testing and maintenance.",
+        "tentang": "I hold a Bachelor of Software Engineering from Institut Teknologi Telkom Purwokerto, finished in four years with a GPA of 3.75. I interned at Dicoding as a backend developer, writing algorithms and REST APIs, and at Ruang Guru as a frontend developer, turning visual designs into interactive websites.",
+        "judul_riwayat": "Experience and education",
+        "riwayat": [
+          {
+            "nama": "SMA N 1 Adipala",
+            "peran": "Natural Science",
+            "mulai": "2017-09",
+            "selesai": "2019-03",
+            "jenis": "pendidikan"
+          },
+          {
+            "nama": "Institut Teknologi Telkom Purwokerto",
+            "peran": "Software Engineering",
+            "mulai": "2020-09",
+            "selesai": "2024-02",
+            "jenis": "pendidikan"
+          },
+          {
+            "nama": "Himpunan Mahasiswa Software Engineering",
+            "peran": "Head of Creative Economy",
+            "mulai": "2022-03",
+            "selesai": "2023-07",
+            "jenis": "pelatihan"
+          },
+          {
+            "nama": "Dicoding",
+            "peran": "Backend Engineer",
+            "mulai": "2022-11",
+            "selesai": "2023-02",
+            "jenis": "kerja"
+          },
+          {
+            "nama": "Google Cloud Training",
+            "peran": "Cloud Computing Cohort",
+            "mulai": "2023-02",
+            "selesai": "2023-08",
+            "jenis": "pelatihan"
+          },
+          {
+            "nama": "Ruang Guru",
+            "peran": "Frontend Engineer",
+            "mulai": "2023-03",
+            "selesai": "2023-08",
+            "jenis": "kerja"
+          },
+          {
+            "nama": "CV ryncode.my.id",
+            "peran": "Fullstack Developer",
+            "mulai": "2023-08",
+            "selesai": "sekarang",
+            "jenis": "kerja"
+          },
+          {
+            "nama": "PT The One Retail Indonesia",
+            "peran": "Fullstack Developer",
+            "mulai": "2024-03",
+            "selesai": "2024-06",
+            "jenis": "kerja"
+          },
+          {
+            "nama": "PT Alfamart Indonesia",
+            "peran": "SQL Oracle",
+            "mulai": "2024-08",
+            "selesai": "sekarang",
+            "jenis": "kerja"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "skills",
+      "label": "Skill",
+      "jenis": "skill",
+      "tampil": true,
+      "isi": {
+        "catatan": "The small line under a skill names the portfolio projects that use it.",
+        "kategori": [
+          {
+            "nama": "Language",
+            "daftar": [
+              {"nama": "HTML"},
+              {"nama": "CSS", "dipakai": "Nusea"},
+              {"nama": "JavaScript", "dipakai": "Topup, Surat Desa, Nusea"},
+              {"nama": "TypeScript"},
+              {"nama": "PHP", "dipakai": "Surat Desa"},
+              {"nama": "Node.js"},
+              {"nama": "Golang"},
+              {"nama": "Java"},
+              {"nama": "Python"}
+            ]
+          },
+          {
+            "nama": "Framework & Library",
+            "daftar": [
+              {"nama": "Express"},
+              {"nama": "Fastify"},
+              {"nama": "NestJS"},
+              {"nama": "Gin Gonic"},
+              {"nama": "Laravel", "dipakai": "4 projects"},
+              {"nama": "FastAPI"},
+              {"nama": "React"},
+              {"nama": "Next.js"},
+              {"nama": "jQuery", "dipakai": "Topup, Nusea"},
+              {"nama": "Tailwind CSS", "dipakai": "JapanTic, Topup, Surat Desa"},
+              {"nama": "shadcn/ui"},
+              {"nama": "Bootstrap", "dipakai": "Apotek POS"}
+            ]
+          },
+          {
+            "nama": "Tools",
+            "daftar": [
+              {"nama": "Git"},
+              {"nama": "Postman"},
+              {"nama": "Firebase", "dipakai": "JapanTic"},
+              {"nama": "Docker"},
+              {"nama": "Google Cloud"},
+              {"nama": "AWS"},
+              {"nama": "Linux"}
+            ]
+          },
+          {
+            "nama": "DBMS, ORM & ODM",
+            "daftar": [
+              {"nama": "MySQL", "dipakai": "4 projects"},
+              {"nama": "PostgreSQL"},
+              {"nama": "MongoDB"},
+              {"nama": "Redis"},
+              {"nama": "Eloquent"},
+              {"nama": "Sequelize"},
+              {"nama": "Prisma"},
+              {"nama": "GORM"}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "portofolio",
+      "label": "Portofolio",
+      "jenis": "proyek",
+      "tampil": true,
+      "isi": {
+        "kelompok": [
+          {
+            "nama": "Web",
+            "daftar": [
+              {
+                "nama": "Apotek POS",
+                "deskripsi": "A pharmacy and cashier system: medicine stock and expiry alerts, sales, customer records and automatic financial reports.",
+                "teknologi": "Laravel, Bootstrap",
+                "situs": "https://apotektest.ryncode.my.id/login",
+                "github": "https://github.com/ReynandaMAS",
+                "gambar": "img/web-apotek.webp",
+                "warna": "#2f5b4e",
+                "warna_teks": "#fff"
+              },
+              {
+                "nama": "JapanTic.id",
+                "deskripsi": "A marketplace for tickets to the Japanese pop culture events held in Purwokerto.",
+                "teknologi": "Laravel, Tailwind CSS, Firebase, REST API, MySQL",
+                "situs": "https://wibu.ryncode.my.id/public/",
+                "github": "https://github.com/ReynandaMAS",
+                "gambar": "img/web-japantic.webp",
+                "warna": "#cf9476",
+                "warna_teks": "#12171e"
+              },
+              {
+                "nama": "Topup",
+                "deskripsi": "Online top-ups for games such as Mobile Legends, Free Fire and PUBG.",
+                "teknologi": "Laravel, JavaScript, jQuery, Tailwind CSS, MySQL",
+                "situs": "https://topup.ryncode.my.id/",
+                "github": "https://github.com/ReynandaMAS",
+                "gambar": "img/web-topup.webp",
+                "warna": "#40607f",
+                "warna_teks": "#fff"
+              },
+              {
+                "nama": "Surat Desa Dukuhwaru",
+                "deskripsi": "A village information system for letters and correspondence.",
+                "teknologi": "PHP, Tailwind CSS, JavaScript, REST API, MySQL",
+                "situs": "https://surat.ryncode.my.id/",
+                "github": "https://github.com/ReynandaMAS",
+                "gambar": "img/web-surat.webp",
+                "warna": "#c5d1dc",
+                "warna_teks": "#12171e"
+              },
+              {
+                "nama": "Nusea",
+                "deskripsi": "An online store for fresh fish, other seafood and processed products.",
+                "teknologi": "Laravel, CSS, JavaScript, jQuery, REST API, MySQL",
+                "situs": "https://nusea.ryncode.my.id/",
+                "github": "https://github.com/ReynandaMAS",
+                "gambar": "img/web-nusea.webp",
+                "warna": "#2b3d50",
+                "warna_teks": "#fff"
+              }
+            ]
+          },
+          {"nama": "API", "kosong": "No API projects yet", "daftar": []}
+        ]
+      }
+    },
+    {
+      "slug": "certification",
+      "label": "Certification",
+      "jenis": "sertifikat",
+      "tampil": true,
+      "isi": {
+        "daftar": [
+          {
+            "nama": "Junior Web Developer",
+            "penerbit": "BNSP",
+            "tanggal": "22 Jun 2023",
+            "gambar": "img/cert-0.webp",
+            "asli": "https://res.cloudinary.com/dyqjckfhh/image/upload/f_auto,q_auto/v1/assets/certificates/serkom"
+          },
+          {
+            "nama": "Menjadi Front-End Web Developer Expert",
+            "penerbit": "Dicoding",
+            "tanggal": "12 Dec 2022",
+            "gambar": "img/cert-1.webp",
+            "asli": "https://res.cloudinary.com/dyqjckfhh/image/upload/f_auto,q_auto/v1/assets/certificates/sertifikat_course_2"
+          },
+          {
+            "nama": "Belajar Fundamental Front-End Web Development",
+            "penerbit": "Dicoding",
+            "tanggal": "27 Nov 2022",
+            "gambar": "img/cert-2.webp",
+            "asli": "https://res.cloudinary.com/dyqjckfhh/image/upload/f_auto,q_auto/v1/assets/certificates/sertifikat_course_1"
+          },
+          {
+            "nama": "Belajar Membuat Aplikasi Web dengan React",
+            "penerbit": "Dicoding",
+            "tanggal": "25 Nov 2022",
+            "gambar": "img/cert-3.webp",
+            "asli": "https://res.cloudinary.com/dyqjckfhh/image/upload/f_auto,q_auto/v1/assets/certificates/sertifikat_course_4"
+          },
+          {
+            "nama": "Meniti Karier sebagai Software Developer",
+            "penerbit": "Dicoding",
+            "tanggal": "16 Nov 2022",
+            "gambar": "img/cert-4.webp",
+            "asli": "https://res.cloudinary.com/dyqjckfhh/image/upload/f_auto,q_auto/v1/assets/certificates/sertifikat_course_3"
+          },
+          {
+            "nama": "Belajar Membuat Front-End Web untuk Pemula",
+            "penerbit": "Dicoding",
+            "tanggal": "8 Sep 2022",
+            "gambar": "img/cert-5.webp",
+            "asli": "https://res.cloudinary.com/dyqjckfhh/image/upload/f_auto,q_auto/v1/assets/certificates/sertifikat_8_September_2022"
+          },
+          {
+            "nama": "Belajar Dasar Pemrograman Web",
+            "penerbit": "Dicoding",
+            "tanggal": "28 Aug 2022",
+            "gambar": "img/cert-6.webp",
+            "asli": "https://res.cloudinary.com/dyqjckfhh/image/upload/f_auto,q_auto/v1/assets/certificates/sertifikat_29_Agustus_2022"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "blogs",
+      "label": "Blogs",
+      "jenis": "blog",
+      "tampil": true,
+      "isi": {
+        "daftar": [
+          {
+            "slug": "apotek-pos",
+            "label": "Apotek POS",
+            "kategori": "Studi kasus",
+            "judul": "Obat hampir kedaluwarsa, dan aplikasi yang harus tahu lebih dulu",
+            "ringkasan": "Apa saja yang perlu dipikirkan saat membuat sistem kasir apotek: stok per batch, peringatan kedaluwarsa, sampai struk 58 mm.",
+            "gambar": "img/blog-apotek.svg",
+            "isi": [
+              {
+                "teks": "Kasir toko biasa cukup tahu satu hal: barangnya masih ada atau tidak. Kasir apotek perlu tahu satu hal lagi, yaitu sampai kapan barang itu boleh dijual. Itulah yang membuat Apotek POS berbeda dari aplikasi kasir pada umumnya."
+              },
+              {
+                "pertanyaan": "Siapa yang membutuhkan aplikasi ini, dan bagaimana mereka mencatat stok sebelumnya?",
+                "jawaban": ""
+              },
+              {"judul": "Stok dihitung per batch, bukan per obat"},
+              {
+                "teks": "Dua kotak obat yang sama bisa punya tanggal kedaluwarsa berbeda karena datang di waktu yang berbeda. Kalau tabel obat hanya punya satu kolom stok dan satu kolom tanggal, informasi itu hilang begitu barang baru masuk."
+              },
+              {
+                "teks": "Karena itu stok sebaiknya disimpan di tabel terpisah. Satu baris mewakili satu kiriman, lengkap dengan nomor batch, sisa barang, dan tanggal kedaluwarsanya. Jumlah stok sebuah obat adalah total dari semua batch yang masih layak jual."
+              },
+              {"judul": "Peringatan sebelum terlambat"},
+              {
+                "teks": "Dengan struktur itu, mencari obat yang mendekati kedaluwarsa menjadi satu query sederhana. Contoh ini mengambil semua batch yang habis masa berlakunya dalam 90 hari:"
+              },
+              {
+                "kode": [
+                  "SELECT o.nama, b.nomor_batch, b.sisa, b.kedaluwarsa",
+                  "FROM batch b",
+                  "JOIN obat o ON o.id = b.obat_id",
+                  "WHERE b.sisa > 0",
+                  "  AND b.kedaluwarsa BETWEEN CURDATE()",
+                  "      AND CURDATE() + INTERVAL 90 DAY",
+                  "ORDER BY b.kedaluwarsa;"
+                ]
+              },
+              {
+                "teks": "Batas 90 hari hanya contoh. Yang penting, waktunya cukup untuk mengembalikan barang ke pemasok atau mendahulukan penjualannya. Batch yang sudah lewat tanggal harus diperlakukan berbeda: bukan diberi peringatan, tetapi ditolak saat transaksi."
+              },
+              {"judul": "Yang lebih dulu kedaluwarsa, lebih dulu keluar"},
+              {
+                "teks": "Saat kasir menjual sebuah obat, sistem perlu memilih batch mana yang dikurangi. Aturan yang umum dipakai adalah FEFO, *first expired, first out*. Batch dengan tanggal terdekat dihabiskan dulu, lalu lanjut ke batch berikutnya kalau jumlahnya kurang."
+              },
+              {
+                "teks": "Pengurangan stok dan pencatatan penjualan harus berada dalam satu transaksi database, dan baris batch-nya dikunci selama proses itu. Tanpa penguncian, dua kasir bisa menjual kotak terakhir yang sama."
+              },
+              {"judul": "Struk 58 mm dari browser"},
+              {
+                "teks": "Printer thermal kecil memakai kertas selebar 58 mm, tetapi area cetaknya hanya sekitar 48 mm. Kalau lebar halaman mengikuti ukuran kertas, angka di sisi kanan bisa terpotong. Cukup atur lebar struk lewat CSS khusus cetak:"
+              },
+              {
+                "kode": [
+                  "@media print {",
+                  "  @page { margin: 0; }",
+                  "  body * { visibility: hidden; }",
+                  "  .struk, .struk * { visibility: visible; }",
+                  "  .struk {",
+                  "    position: absolute;",
+                  "    left: 0;",
+                  "    top: 0;",
+                  "    width: 48mm;",
+                  "    font: 12px/1.35 monospace;",
+                  "  }",
+                  "}"
+                ]
+              },
+              {
+                "teks": "Ukuran kertasnya sendiri dipilih di pengaturan printer, jadi cukup diatur sekali di setiap komputer kasir."
+              },
+              {"judul": "Yang saya pelajari"},
+              {
+                "pertanyaan": "Bagian mana yang paling sulit di Apotek POS, dan apa yang akan dikerjakan berbeda kalau mengulang dari awal? Cocokkan juga contoh kode di atas dengan kode aslinya.",
+                "jawaban": ""
+              }
+            ]
+          },
+          {
+            "slug": "404-hosting",
+            "label": "404 di hosting",
+            "kategori": "Catatan masalah",
+            "judul": "Halaman React jadi 404 saat dibuka langsung",
+            "ringkasan": "Klik menu lancar, tetapi begitu halamannya dimuat ulang malah hilang. Ini penyebabnya dan dua cara memperbaikinya.",
+            "gambar": "img/blog-404.svg",
+            "isi": [
+              {
+                "teks": "Situs portofolio saya yang lama dibuat dengan React. Semua menunya berfungsi saat diklik. Tetapi begitu alamat `/contact` dibuka langsung, yang muncul justru halaman 404."
+              },
+              {
+                "teks": "Masalah ini sering tidak terlihat saat pengembangan, karena server lokal sudah menanganinya. Biasanya baru ketahuan setelah situs diunggah dan seseorang membagikan tautan ke halaman selain beranda."
+              },
+              {"judul": "Kenapa bisa terjadi"},
+              {
+                "teks": "Aplikasi React seperti ini hanya punya satu file HTML, yaitu `index.html`. Saat menu diklik, React Router mengganti isi halaman dan mengubah alamat di browser tanpa meminta apa pun ke server."
+              },
+              {
+                "teks": "Lain ceritanya saat halaman dimuat ulang. Browser benar-benar meminta `/contact` ke server. Server mencari file atau folder dengan nama itu, tidak menemukannya, lalu menjawab 404. React tidak pernah sempat berjalan."
+              },
+              {"judul": "Cara 1: arahkan semua alamat ke index.html"},
+              {
+                "teks": "Di hosting yang membaca `.htaccess`, seperti Apache dan LiteSpeed, letakkan file ini di folder yang sama dengan `index.html`:"
+              },
+              {
+                "kode": [
+                  "<IfModule mod_rewrite.c>",
+                  "  RewriteEngine On",
+                  "  RewriteBase /",
+                  "  RewriteCond %{REQUEST_FILENAME} !-f",
+                  "  RewriteCond %{REQUEST_FILENAME} !-d",
+                  "  RewriteRule ^ index.html [L]",
+                  "</IfModule>"
+                ]
+              },
+              {
+                "teks": "Dua baris `RewriteCond` itu penting. Artinya, aturan ini hanya berlaku kalau file atau folder yang diminta memang tidak ada. Gambar, CSS, dan folder aplikasi lain di domain yang sama tetap terbuka seperti biasa."
+              },
+              {"teks": "Kalau servernya Nginx, cukup satu baris di dalam blok `location /`:"},
+              {"kode": ["try_files $uri $uri/ /index.html;"]},
+              {
+                "teks": "Ada satu efek samping. Alamat yang salah ketik sekarang juga mendapat `index.html`, bukan 404. Jadi, siapkan halaman \"tidak ditemukan\" di dalam React Router."
+              },
+              {"judul": "Cara 2: pakai tanda pagar"},
+              {
+                "teks": "Browser tidak mengirim bagian setelah tanda `#` ke server. Alamat seperti `/#contact` selalu meminta beranda, jadi tidak mungkin 404 dan tidak perlu mengatur server sama sekali."
+              },
+              {
+                "teks": "Kekurangannya, mesin pencari umumnya menganggap semuanya sebagai satu halaman. Untuk alat internal itu tidak masalah. Untuk situs yang ingin ditemukan orang, pilih cara pertama."
+              },
+              {"judul": "Yang dipakai situs ini"},
+              {
+                "teks": "Situs yang sedang Anda baca menyediakan folder sendiri untuk tiap halaman, misalnya `/skills/index.html`. Server selalu menemukan filenya, jadi tidak ada 404. Perpindahan halamannya tetap ditangani JavaScript supaya halus."
+              },
+              {"judul": "Cara memastikan sudah beres"},
+              {
+                "langkah": [
+                  "Buka alamat selain beranda di jendela penyamaran.",
+                  "Muat ulang halamannya.",
+                  "Pastikan gambar dan CSS tetap muncul, bukan hanya teksnya."
+                ]
+              },
+              {
+                "teks": "Kalau teks muncul tetapi tampilannya berantakan, periksa alamat file CSS dan JavaScript. Biasanya alamat itu perlu diawali garis miring."
+              }
+            ]
+          },
+          {
+            "slug": "magang-ke-oracle",
+            "label": "Dari magang",
+            "kategori": "Cerita karier",
+            "judul": "Dari magang REST API sampai SQL Oracle",
+            "ringkasan": "Dua kali magang, satu cohort cloud, dan pekerjaan pertama. Catatan perjalanan sejak 2022.",
+            "gambar": "img/blog-karier.svg",
+            "isi": [
+              {
+                "teks": "Saya mulai kuliah Software Engineering di Institut Teknologi Telkom Purwokerto pada September 2020. Pengalaman kerja pertama saya datang dua tahun kemudian, saat masih kuliah."
+              },
+              {"judul": "Dicoding: belajar dari sisi server"},
+              {
+                "teks": "Pada November 2022 saya magang di Dicoding sebagai backend engineer. Tugasnya membuat algoritma dan menyediakan REST API. Di sini saya mengenal sisi aplikasi yang tidak dilihat pengguna, tetapi langsung terasa kalau salah."
+              },
+              {
+                "pertanyaan": "Satu kejadian yang paling diingat selama magang di Dicoding: tugas pertama, kesalahan, atau masukan dari mentor.",
+                "jawaban": ""
+              },
+              {"judul": "Ruang Guru: pindah ke sisi depan"},
+              {
+                "teks": "Sebulan setelah selesai, pada Maret 2023, saya magang lagi di Ruang Guru sebagai frontend engineer. Tugasnya mengubah desain menjadi halaman interaktif dengan HTML, CSS, dan JavaScript."
+              },
+              {
+                "teks": "Di waktu yang hampir bersamaan, dari Februari sampai Agustus 2023, saya mengikuti cohort Cloud Computing di Google Cloud Training. Pada Juni 2023 saya juga mendapat sertifikat kompetensi Junior Web Developer dari BNSP."
+              },
+              {
+                "pertanyaan": "Bagaimana cara membagi waktu antara kuliah, magang, dan cohort cloud? Apa yang akhirnya dikorbankan?",
+                "jawaban": ""
+              },
+              {"judul": "Mengerjakan proyek sendiri"},
+              {
+                "teks": "Sejak Agustus 2023 saya menjadi fullstack developer di CV ryncode.my.id. Dari Maret sampai Juni 2024 saya juga bekerja di PT The One Retail Indonesia. Pengalaman di dua sisi, backend dan frontend, mulai terpakai bersamaan."
+              },
+              {"judul": "Alfamart: banyak berurusan dengan data"},
+              {
+                "teks": "Pada Agustus 2024 saya bergabung dengan PT Alfamart Indonesia dan bekerja dengan SQL Oracle."
+              },
+              {
+                "pertanyaan": "Hal paling mengejutkan saat pertama kali bekerja dengan Oracle setelah terbiasa dengan MySQL. Jangan sebut nama tabel, data, atau sistem internal perusahaan.",
+                "jawaban": ""
+              },
+              {"judul": "Untuk yang baru mau mulai"},
+              {
+                "pertanyaan": "Satu saran jujur untuk mahasiswa yang sedang mencari magang pertama.",
+                "jawaban": ""
+              },
+              {"judul": "Garis waktu lengkap"},
+              {
+                "teks": "Semua tanggalnya ada di halaman [About](about). Kalau ingin bertanya, silakan hubungi saya lewat halaman [Contact](contact)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "layanan",
+      "label": "Layanan",
+      "jenis": "halaman",
+      "tampil": false,
+      "isi": {
+        "judul": "Layanan",
+        "ringkasan": "Contoh menu baru. Ubah \"tampil\" menjadi true untuk memunculkannya.",
+        "gambar": "",
+        "blok": [
+          {"judul": "Pembuatan website"},
+          {"teks": "Tulis penjelasan di sini. Bisa memakai *huruf miring*, `kode`, dan [tautan](contact)."},
+          {"poin": ["Isi poin pertama", "Isi poin kedua"]}
+        ]
+      }
+    },
+    {
+      "slug": "contact",
+      "label": "Contact",
+      "jenis": "kontak",
+      "tampil": true,
+      "isi": {
+        "pembuka": "Let's",
+        "kata_besar": "Connect",
+        "email": "reynandamas28@gmail.com",
+        "kalimat": "Connection is the key to personal and career success. Sometimes, reaching out and taking someone's hand is the beginning of a journey.",
+        "tautan": [
+          {"nama": "LinkedIn", "url": "https://www.linkedin.com/in/reynandamas/"},
+          {"nama": "GitHub", "url": "https://github.com/ReynandaMAS"},
+          {"nama": "Instagram", "url": "https://www.instagram.com/reynanda_ztq28/"},
+          {"nama": "Open Joki Website", "url": "https://ryncode.my.id/jokiweb/"}
+        ]
+      }
+    }
+  ]
+}

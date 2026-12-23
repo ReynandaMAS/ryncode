@@ -1,0 +1,10 @@
+# Salin bagian ini ke file .htaccess di folder utama domain (public_html).
+# Kalau .htaccess sudah ada isinya, tempel di bagian bawah. Jangan hapus isi lamanya.
+# Gunanya: menu dan tulisan baru di config.json langsung punya alamat sendiri.
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule !\.(css|js|json|png|jpe?g|webp|svg|gif|ico|woff2?|php|txt|xml)$ /halaman.html [L,NC]
+</IfModule>
