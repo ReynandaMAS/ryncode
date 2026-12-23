@@ -5,6 +5,7 @@
     "deskripsi": "Portfolio of Reynanda Mayuda Atila Surya: backend, software and cloud engineer.",
     "footer": "Built by Reynanda Mayuda Atila Surya. ©2026",
     "partikel": true,
+    "pesan_error": ["TypeError: halaman is undefined", "404 Not Found", "SyntaxError: Unexpected token '}'", "Segmentation fault (core dumped)", "npm ERR! code ELIFECYCLE", "ORA-00942: table or view does not exist", "500 Internal Server Error", "fatal: not a git repository", "Undefined variable $kopi", "panic: runtime error", "NullPointerException", "SQLSTATE[HY000]: Connection refused", "merge conflict in App.tsx", "Maximum call stack size exceeded", "ECONNREFUSED 127.0.0.1:3306", "at render (App.tsx:28)", "ReferenceError: tidur is not defined", "419 Page Expired", "exit code 1", "Cannot read properties of null"],
     "partikel_kode": ["const ide = \"website\";", "SELECT * FROM skill;", "return <Portofolio />;", "git push origin main", "php artisan serve", "if (siap) deploy();", "while (true) belajar();", "npm run build", "echo \"Halo, dunia\";"]
   },
   "menu": [

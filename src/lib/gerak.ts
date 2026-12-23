@@ -11,6 +11,8 @@ export { gsap, ScrollTrigger, SplitText, useGSAP };
 export const diam = matchMedia('(prefers-reduced-motion:reduce)').matches;
 export const bisaHover = matchMedia('(hover:hover)').matches;
 
+/** true selama berpindah halaman, supaya animasi latar berhenti dulu. */
+export const pindah = { jalan: false };
 export const kursor = { x: innerWidth / 2, y: innerHeight / 2, aktif: false };
 let jeda = 0;
 addEventListener('pointermove', e => {

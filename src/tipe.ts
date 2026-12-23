@@ -1,6 +1,6 @@
 /** Bentuk config.json. */
 export interface Config { situs: Situs; menu: Menu[] }
-export interface Situs { nama: string; logo: string; deskripsi: string; footer: string; partikel?: boolean; partikel_kode?: string[] }
+export interface Situs { nama: string; logo: string; deskripsi: string; footer: string; partikel?: boolean; partikel_kode?: string[]; pesan_error?: string[] }
 
 interface Dasar<J extends string, I> { slug: string; label: string; deskripsi?: string; jenis: J; tampil?: boolean; di_menu?: boolean; isi: I }
 export type Menu =

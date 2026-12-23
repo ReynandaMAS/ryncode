@@ -1,4 +1,4 @@
-import { diam, kursor } from './gerak';
+import { diam, kursor, pindah } from './gerak';
 
 const SIMBOL = [...'{}<>;=/()[]01#*+&$'], WARNA = ['#a9c0da', '#7f9ab6', '#d9977a'];
 const acak = (a: number, b: number) => a + Math.random() * (b - a);
@@ -97,6 +97,7 @@ export class Partikel {
   }
 
   gambar(waktu: number) {
+    if (pindah.jalan) { this.lalu = waktu; return; }
     const { g, W, H } = this, dt = Math.min(0.05, waktu - this.lalu || 0.016);
     this.lalu = waktu;
     const geser = scrollY - this.gulir; this.gulir = scrollY;

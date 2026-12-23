@@ -1,5 +1,5 @@
 import { Gadis } from './gadis';
-import { diam, kursor } from './gerak';
+import { diam, kursor, pindah } from './gerak';
 
 export type NamaMotif = 'obat' | 'jepang' | 'permata' | 'surat' | 'laut' | 'kode';
 /** Terang 0..1, dan warna: 0 tinta, 1 aksen, 2 krem. */
@@ -177,6 +177,7 @@ export class Motif {
   }
 
   gambar(t: number) {
+    if (pindah.jalan && this.lalu >= 0) return;
     // cukup 30 gambar per detik, dan lebih jarang lagi di perangkat yang kewalahan
     if (this.lalu >= 0 && t - this.lalu < Math.max(0.03, Math.min(0.12, this.beban * 4))) return;
     const mulai = performance.now();
