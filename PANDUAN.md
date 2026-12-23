@@ -8,8 +8,6 @@ Semua menu dan isinya ada di `config.json`. Ubah file itu lewat File Manager hos
 2. Unggah dan ekstrak semua isi zip ke folder utama domain (`public_html`).
 3. Tempel isi `tambahkan-ke-htaccess.txt` ke file `.htaccess`. Tanpa langkah ini halaman yang ada sekarang tetap jalan, tetapi alamat menu dan tulisan baru akan 404 kalau dibuka langsung.
 
-Jangan hapus folder `jokiweb`.
-
 ## Menambah menu
 
 Tambahkan satu blok di dalam `"menu"`. Urutannya sama dengan urutan di situs.
@@ -35,6 +33,7 @@ Tambahkan satu blok di dalam `"menu"`. Urutannya sama dengan urutan di situs.
 - `slug`: alamatnya, menjadi `ryncode.my.id/layanan`. Huruf kecil, angka, dan tanda hubung saja.
 - `label`: tulisan di menu.
 - `tampil`: `false` untuk menyembunyikan menu tanpa menghapus isinya.
+- `di_menu`: `false` supaya halamannya ada tetapi tidak muncul di menu. Halaman Joki Web memakai ini dan dibuka dari tombol di Contact. Ubah menjadi `true` untuk memunculkannya di menu.
 - `jenis`: bentuk halamannya, lihat tabel berikut.
 
 Menu contoh "Layanan" sudah tersedia. Ubah `"tampil"` menjadi `true` untuk mencobanya. Menu paling atas selalu menjadi halaman depan.
@@ -46,6 +45,7 @@ Menu contoh "Layanan" sudah tersedia. Ubah `"tampil"` menjadi `true` untuk menco
 | `proyek` | Portofolio | `kelompok` (tab), masing-masing punya `daftar` |
 | `sertifikat` | Certification | `daftar` |
 | `blog` | Blogs | `daftar` tulisan |
+| `jasa` | Joki Web | `whatsapp`, `jenis`, `fitur`, `alur`, `paket`, `tanya` |
 | `kontak` | Contact | `email`, `kalimat`, `tautan` |
 | `halaman` | menu baru apa saja | `judul`, `ringkasan`, `gambar`, `blok` |
 
@@ -86,6 +86,23 @@ Gambarnya diunggah ke folder `img`, ukuran 1200 x 750. Proyek API masuk ke `daft
     { "teks": "Paragraf pertama." }
   ]
 }
+```
+
+## Halaman Joki Web
+
+- `whatsapp`: isi nomornya, misalnya `"081234567890"`. Tombol WhatsApp muncul setelah nomor diisi. Selama kosong, kiriman lewat email dari halaman Contact.
+- `jenis`: pilihan jenis website. `contoh` harus sama dengan `nama` proyek di Portofolio.
+- `fitur`: pilihan fitur.
+- `sketsa`: gambar yang muncul di sketsa. Pilihannya `hero`, `poin`, `produk`, `galeri`, `teks`, `kasir`, `tabel`, `grafik`, `bayar`, `blog`, `form`, `peta`, `masuk`, `chat`.
+- `paket` dan `tanya` tidak tampil selama kosong. Contoh isinya:
+
+```json
+"paket": [
+  { "nama": "Nama paket", "harga": "Rp ...", "isi": ["Yang didapat", "Yang didapat"] }
+],
+"tanya": [
+  { "tanya": "Pertanyaannya?", "jawab": "Jawabannya." }
+]
 ```
 
 ## Blok untuk tulisan dan halaman

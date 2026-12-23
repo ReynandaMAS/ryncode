@@ -22,7 +22,7 @@ async function buat(alamat, judul, deskripsi) {
 
 const tampil = menu.filter(m => m.tampil !== false);
 for (const m of tampil.slice(1)) {
-  await buat(m.slug, m.label, situs.deskripsi);
+  await buat(m.slug, m.label, m.deskripsi ?? situs.deskripsi);
   if (m.jenis === 'blog') for (const t of m.isi.daftar) await buat(`${m.slug}/${t.slug}`, t.judul, t.ringkasan);
 }
 await writeFile(new URL('index.html', dist), html.replace('<body>', '<body data-alamat="">'));

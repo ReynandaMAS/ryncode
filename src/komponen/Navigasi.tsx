@@ -26,7 +26,8 @@ export function Navigasi({ aktif, alamat }: { aktif?: Menu; alamat: string }) {
 
   const geser = (a?: HTMLElement | null) => {
     const t = a ?? ref.current?.querySelector<HTMLElement>('[aria-current]');
-    if (t?.offsetWidth) gsap.to(pil.current, { x: t.offsetLeft, width: t.offsetWidth, duration: diam ? 0 : 0.6, ease: 'expo.out', overwrite: true });
+    if (!t) gsap.to(pil.current, { width: 0, duration: diam ? 0 : 0.4, overwrite: true });
+    else if (t.offsetWidth) gsap.to(pil.current, { x: t.offsetLeft, width: t.offsetWidth, duration: diam ? 0 : 0.6, ease: 'expo.out', overwrite: true });
   };
   useGSAP(() => {
     geser();

@@ -5,6 +5,7 @@ import { Navigasi } from './komponen/Navigasi';
 import { HalamanBebas, HalamanTulisan } from './halaman/Bacaan';
 import { Blog } from './halaman/Blog';
 import { Hilang, Kontak } from './halaman/Kontak';
+import { Jasa } from './halaman/Jasa';
 import { Profil } from './halaman/Profil';
 import { Proyek } from './halaman/Proyek';
 import { Sertifikat } from './halaman/Sertifikat';
@@ -23,6 +24,7 @@ function Isi({ rute }: { rute?: Rute }) {
     case 'proyek': return <Proyek menu={menu} />;
     case 'sertifikat': return <Sertifikat menu={menu} />;
     case 'blog': return tulisan ? <HalamanTulisan menu={menu} tulisan={tulisan} /> : <Blog menu={menu} />;
+    case 'jasa': return <Jasa menu={menu} />;
     case 'kontak': return <Kontak menu={menu} />;
     default: return <HalamanBebas menu={menu} />;
   }

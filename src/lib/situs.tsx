@@ -4,6 +4,7 @@ import type { Config, Menu, Situs, Tulisan } from '../tipe';
 export interface Rute { menu: Menu; tulisan?: Tulisan }
 export interface DataSitus {
   situs: Situs;
+  /** Yang tampil di navigasi. Halaman dengan di_menu: false hanya ada di `rute`. */
   menus: Menu[];
   /** 'skills' atau 'blogs/apotek-pos'. Halaman depan memakai kunci ''. */
   rute: Map<string, Rute>;
@@ -11,10 +12,10 @@ export interface DataSitus {
 }
 
 export function susun(cfg: Config, ikon: Record<string, string>): DataSitus {
-  const menus = cfg.menu.filter(m => m.tampil !== false);
+  const semua = cfg.menu.filter(m => m.tampil !== false), menus = semua.filter(m => m.di_menu !== false);
   const rute = new Map<string, Rute>();
-  menus.forEach((menu, i) => {
-    if (i === 0) rute.set('', { menu });
+  semua.forEach(menu => {
+    if (menu === menus[0]) rute.set('', { menu });
     rute.set(menu.slug, { menu });
     if (menu.jenis === 'blog') for (const tulisan of menu.isi.daftar) rute.set(`${menu.slug}/${tulisan.slug}`, { menu, tulisan });
   });

@@ -502,6 +502,50 @@
       }
     },
     {
+      "slug": "jokiweb",
+      "label": "Joki Web",
+      "deskripsi": "Jasa pembuatan website oleh Reynanda Mayuda Atila Surya. Pilih jenis dan fiturnya, lalu kirim kebutuhanmu.",
+      "jenis": "jasa",
+      "tampil": true,
+      "di_menu": false,
+      "isi": {
+        "pembuka": "Butuh website?",
+        "kata_besar": "Joki Web",
+        "kalimat": "Ceritakan kebutuhannya, saya yang membuatkan. Mulai dari landing page satu halaman sampai sistem kasir.",
+        "whatsapp": "",
+        "judul_susun": "Susun websitemu",
+        "jenis": [
+          {"nama": "Landing page", "sketsa": ["hero", "poin", "form"]},
+          {"nama": "Profil usaha", "sketsa": ["hero", "teks", "galeri"]},
+          {"nama": "Toko online", "contoh": "Nusea", "sketsa": ["hero", "produk"]},
+          {"nama": "Sistem kasir", "contoh": "Apotek POS", "sketsa": ["kasir", "tabel"]},
+          {"nama": "Tiket acara", "contoh": "JapanTic.id", "sketsa": ["hero", "produk", "teks"]},
+          {"nama": "Top up game", "contoh": "Topup", "sketsa": ["produk", "form"]},
+          {"nama": "Administrasi surat", "contoh": "Surat Desa Dukuhwaru", "sketsa": ["tabel", "form"]}
+        ],
+        "fitur": [
+          {"nama": "Login akun", "sketsa": "masuk"},
+          {"nama": "Pembayaran", "sketsa": "bayar"},
+          {"nama": "Laporan dan grafik", "sketsa": "grafik"},
+          {"nama": "Blog", "sketsa": "blog"},
+          {"nama": "Peta lokasi", "sketsa": "peta"},
+          {"nama": "Tombol chat", "sketsa": "chat"}
+        ],
+        "judul_contoh": "Yang sudah pernah dibuat",
+        "judul_alur": "Cara pesannya",
+        "alur": [
+          {"judul": "Kirim kebutuhanmu", "teks": "Pilih jenis dan fitur di atas, lalu kirim. Belum yakin juga tidak apa-apa, tulis saja ceritanya."},
+          {"judul": "Sepakati dulu", "teks": "Kita bahas fitur, harga, dan jadwalnya sampai jelas sebelum mulai dikerjakan."},
+          {"judul": "Lihat hasilnya", "teks": "Kamu mencoba websitenya lewat tautan percobaan dan memberi catatan perbaikan."},
+          {"judul": "Online", "teks": "Website dipasang di domain kamu dan siap dibuka pengunjung."}
+        ],
+        "judul_paket": "Harga",
+        "paket": [],
+        "judul_tanya": "Yang sering ditanyakan",
+        "tanya": []
+      }
+    },
+    {
       "slug": "contact",
       "label": "Contact",
       "jenis": "kontak",
@@ -515,7 +559,7 @@
           {"nama": "LinkedIn", "url": "https://www.linkedin.com/in/reynandamas/"},
           {"nama": "GitHub", "url": "https://github.com/ReynandaMAS"},
           {"nama": "Instagram", "url": "https://www.instagram.com/reynanda_ztq28/"},
-          {"nama": "Open Joki Website", "url": "https://ryncode.my.id/jokiweb/"}
+          {"nama": "Open Joki Website", "url": "jokiweb"}
         ]
       }
     }

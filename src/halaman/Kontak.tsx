@@ -1,7 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { Menu } from '../tipe';
 import { useSitus } from '../lib/situs';
-import { berkas } from '../lib/alamat';
 import { Berikutnya, Naik } from '../komponen/Bagian';
 import { KataKinetik } from '../komponen/KataKinetik';
 import { Tautan } from '../komponen/Tautan';
@@ -16,7 +15,7 @@ export function Kontak({ menu }: { menu: Extract<Menu, { jenis: 'kontak' }> }) {
         <Naik className="two" tunda={0.45}>
           <div>
             <a className="mail" href={`mailto:${isi.email}`}>{isi.email}</a>
-            <div className="soc">{isi.tautan.map(t => <a key={t.nama} className="go" href={berkas(t.url)}>{t.nama}</a>)}</div>
+            <div className="soc">{isi.tautan.map(t => <Tautan key={t.nama} className="go" ke={t.url}>{t.nama}</Tautan>)}</div>
           </div>
           <p><Teks>{isi.kalimat}</Teks></p>
         </Naik>
