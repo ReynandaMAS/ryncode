@@ -65,8 +65,13 @@ function GarisWaktu({ isi }: { isi: MenuProfil['isi'] }) {
     const q = gsap.utils.selector(ref), jalur = q('.track')[0] as HTMLElement, angka = q('.year')[0] as HTMLElement;
     const bulan = innerWidth < 861 ? 34 : gsap.utils.clamp(40, 52, innerWidth / 30);
     jalur.style.setProperty('--m', `${bulan}px`);
-    const jarak = () => Math.max(0, bulan * panjang - innerWidth + parseFloat(getComputedStyle(jalur).paddingLeft) + innerWidth * 0.04);
     const batangs = q('.job') as HTMLElement[];
+    const jarak = () => {
+      const kiri = parseFloat(getComputedStyle(jalur).paddingLeft), ujung = kiri + bulan * panjang;
+      // pekerjaan yang baru mulai batangnya pendek, jadi sediakan ruang untuk tulisannya
+      const tulisan = Math.max(...batangs.map(j => j.offsetLeft + Math.max(...[...j.querySelectorAll<HTMLElement>('b,small')].map(e => e.offsetWidth))));
+      return Math.max(0, Math.max(ujung, tulisan) - innerWidth + innerWidth * 0.04);
+    };
     // nama pada batang panjang tetap terlihat selama batangnya lewat
     const label = batangs.map(j => ({ j, k: [...j.querySelectorAll<HTMLElement>('b,small')] }));
     const geser = () => {

@@ -16,7 +16,7 @@
       "tampil": true,
       "isi": {
         "foto": "img/portrait.webp",
-        "kalimat": "Fullstack developer at CV ryncode.my.id, working with Oracle SQL at PT Alfamart Indonesia.",
+        "kalimat": "Fullstack developer at PT BSA and CV ryncode.my.id.",
         "keahlian": ["Backend Engineer", "Software Engineer", "Cloud Engineer"],
         "pernyataan": "I build software through the whole life cycle, from planning, analysis and design to development, testing and maintenance.",
         "tentang": "I hold a Bachelor of Software Engineering from Institut Teknologi Telkom Purwokerto, finished in four years with a GPA of 3.75. I interned at Dicoding as a backend developer, writing algorithms and REST APIs, and at Ruang Guru as a frontend developer, turning visual designs into interactive websites.",
@@ -82,6 +82,13 @@
             "nama": "PT Alfamart Indonesia",
             "peran": "SQL Oracle",
             "mulai": "2024-08",
+            "selesai": "2026-10",
+            "jenis": "kerja"
+          },
+          {
+            "nama": "PT BSA",
+            "peran": "Fullstack Developer",
+            "mulai": "2026-10",
             "selesai": "sekarang",
             "jenis": "kerja"
           }
@@ -468,7 +475,7 @@
               },
               {"judul": "Alfamart: banyak berurusan dengan data"},
               {
-                "teks": "Pada Agustus 2024 saya bergabung dengan PT Alfamart Indonesia dan bekerja dengan SQL Oracle."
+                "teks": "Dari Agustus 2024 sampai Oktober 2026 saya bekerja dengan SQL Oracle di PT Alfamart Indonesia. Setelah itu, sejak Oktober 2026, saya menjadi fullstack developer di PT BSA."
               },
               {
                 "pertanyaan": "Hal paling mengejutkan saat pertama kali bekerja dengan Oracle setelah terbiasa dengan MySQL. Jangan sebut nama tabel, data, atau sistem internal perusahaan.",
